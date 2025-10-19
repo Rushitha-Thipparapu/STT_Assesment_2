@@ -1,0 +1,638 @@
+[2025-10-14 16:36:38] This is codeql database create db-chatgpt --language=python --source-root=ChatGPT
+[2025-10-14 16:36:38] Log file was started late.
+[2025-10-14 16:36:38] [PROGRESS] database create> Initializing database at C:\Users\thipp\vuln_analysis\db-chatgpt.
+[2025-10-14 16:36:38] Running plumbing command: codeql database init --language=python --extractor-options-verbosity=1 --qlconfig-file=C:\Users\thipp\vuln_analysis\qlconfig.yml --source-root=C:\Users\thipp\vuln_analysis\ChatGPT --allow-missing-source-root=false --allow-already-existing -- C:\Users\thipp\vuln_analysis\db-chatgpt
+[2025-10-14 16:36:38] Calling plumbing command: codeql resolve languages --extractor-options-verbosity=1 --format=betterjson
+[2025-10-14 16:36:39] [DETAILS] resolve languages> Scanning for [codeql-extractor.yml] from C:\Users\thipp\codeql-win64\codeql\.codeqlmanifest.json
+[2025-10-14 16:36:39] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\actions\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\cpp\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\csharp\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\csv\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\go\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\html\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\java\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\javascript\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\properties\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\python\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\ruby\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\rust\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\swift\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\xml\codeql-extractor.yml.
+[2025-10-14 16:36:40] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\yaml\codeql-extractor.yml.
+[2025-10-14 16:36:40] Plumbing command codeql resolve languages completed:
+                      {
+                        "aliases" : {
+                          "c" : "cpp",
+                          "c++" : "cpp",
+                          "c-c++" : "cpp",
+                          "c-cpp" : "cpp",
+                          "c#" : "csharp",
+                          "java-kotlin" : "java",
+                          "kotlin" : "java",
+                          "javascript-typescript" : "javascript",
+                          "typescript" : "javascript"
+                        },
+                        "extractors" : {
+                          "actions" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\actions",
+                              "extractor_options" : { }
+                            }
+                          ],
+                          "cpp" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\cpp",
+                              "extractor_options" : {
+                                "scale_timeouts" : {
+                                  "title" : "Value to scale compiler introspection timeouts with",
+                                  "description" : "The extractor attempts to determine what compiler the source code being extracted is compiled with. To this end the extractor makes additional calls to the compiler, some of which are expected to return within a certain fixed time (either 10s or 15s). On some systems that are under high load this time might be too short, and can be scaled up using this option.\n",
+                                  "type" : "string",
+                                  "pattern" : "[0-9]+"
+                                },
+                                "log_verbosity" : {
+                                  "title" : "Verbosity of the extractor logging",
+                                  "description" : "Set the verbosity of the extractor logging to 'quiet' (0), 'normal' (1), 'chatty' (2), or 'noisy' (3). The default is 'normal'.\n",
+                                  "type" : "string",
+                                  "pattern" : "[0-3]"
+                                }
+                              }
+                            }
+                          ],
+                          "csharp" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\csharp",
+                              "extractor_options" : {
+                                "trap" : {
+                                  "title" : "Options pertaining to TRAP.",
+                                  "description" : "Options pertaining to TRAP.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "compression" : {
+                                      "title" : "Controls compression for the TRAP files written by the extractor.",
+                                      "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'brotli' (the default, to write brotli-compressed TRAP), 'gzip', and 'none' (to write uncompressed TRAP).\n",
+                                      "type" : "string",
+                                      "pattern" : "^(none|gzip|brotli)$"
+                                    }
+                                  }
+                                },
+                                "buildless" : {
+                                  "title" : "DEPRECATED - Whether to use buildless (standalone) extraction.",
+                                  "description" : "DEPRECATED: Use `--build-mode none` instead.\nA value indicating, which type of extraction the autobuilder should perform. If 'true', then the standalone extractor will be used, otherwise tracing extraction will be performed. The default is 'false'. Note that buildless extraction will generally yield less accurate analysis results, and should only be used in cases where it is not possible to build the code (for example if it uses inaccessible dependencies).\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                },
+                                "logging" : {
+                                  "title" : "Options pertaining to logging.",
+                                  "description" : "Options pertaining to logging.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "verbosity" : {
+                                      "title" : "Extractor logging verbosity level.",
+                                      "description" : "Controls the level of verbosity of the extractor. The supported levels are (in order of increasing verbosity):\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+                                      "type" : "string",
+                                      "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+                                    }
+                                  }
+                                },
+                                "binlog" : {
+                                  "title" : "Binlog",
+                                  "description" : "[EXPERIMENTAL] The value is a path to the MsBuild binary log file that should be extracted. This option only works when `--build-mode none` is also specified.\n",
+                                  "type" : "array"
+                                }
+                              }
+                            }
+                          ],
+                          "csv" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\csv"
+                            }
+                          ],
+                          "go" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\go",
+                              "extractor_options" : {
+                                "extract_tests" : {
+                                  "title" : "Whether to include Go test files in the CodeQL database.",
+                                  "description" : "A value indicating whether Go test files should be included in the CodeQL database. The default is 'false'.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                },
+                                "extract_vendor_dirs" : {
+                                  "title" : "Whether to include Go vendor directories in the CodeQL database.",
+                                  "description" : "A value indicating whether Go vendor directories should be included in the CodeQL database. The default is 'false'.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                }
+                              }
+                            }
+                          ],
+                          "html" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\html"
+                            }
+                          ],
+                          "java" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\java",
+                              "extractor_options" : {
+                                "exclude" : {
+                                  "title" : "A glob excluding files from analysis.",
+                                  "description" : "A glob indicating what files to exclude from the analysis. This accepts glob patterns that are supported by Java's 'getPathMatcher' implementation.\n",
+                                  "type" : "string"
+                                },
+                                "add_prefer_source" : {
+                                  "title" : "Whether to always prefer source files over class files.",
+                                  "description" : "A value indicating whether source files should be preferred over class files. If set to 'true', the extraction adds '-Xprefer:source' to the javac command line. If set to 'false', the extraction uses the default javac behavior ('-Xprefer:newer'). The default is 'true'.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                },
+                                "buildless" : {
+                                  "title" : "Whether to use buildless (standalone) extraction (experimental).",
+                                  "description" : "A value indicating, which type of extraction the autobuilder should perform. If 'true', then the standalone extractor will be used, otherwise tracing extraction will be performed. The default is 'false'. Note that buildless extraction will generally yield less accurate analysis results, and should only be used in cases where it is not possible to build the code (for example if it uses inaccessible dependencies).\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                },
+                                "buildless_dependency_dir" : {
+                                  "title" : "The path where buildless (standalone) extraction should keep dependencies.",
+                                  "description" : "If set, the buildless (standalone) extractor will store dependencies in this directory.\n",
+                                  "type" : "string"
+                                },
+                                "minimize_dependency_jars" : {
+                                  "title" : "Whether to rewrite and minimize downloaded JAR dependencies (experimental).",
+                                  "description" : "If 'true', JAR dependencies downloaded during extraction will be rewritten to remove unneeded data, such as method bodies. The default is 'false'.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                }
+                              }
+                            }
+                          ],
+                          "javascript" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\javascript",
+                              "extractor_options" : {
+                                "skip_types" : {
+                                  "title" : "Skip type extraction for TypeScript",
+                                  "description" : "Whether to skip the extraction of types in a TypeScript application",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                }
+                              }
+                            }
+                          ],
+                          "properties" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\properties"
+                            }
+                          ],
+                          "python" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\python",
+                              "extractor_options" : {
+                                "logging" : {
+                                  "title" : "Options pertaining to logging.",
+                                  "description" : "Options pertaining to logging.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "verbosity" : {
+                                      "title" : "Python extractor logging verbosity level.",
+                                      "description" : "Controls the level of verbosity of the CodeQL Python extractor.\nThe supported levels are (in order of increasing verbosity):\n\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+                                      "type" : "string",
+                                      "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+                                    }
+                                  }
+                                },
+                                "python_executable_name" : {
+                                  "title" : "Controls the name of the Python executable used by the Python extractor.",
+                                  "description" : "The Python extractor uses platform-dependent heuristics to determine the name of the Python executable to use. Specifying a value for this option overrides the name of the Python executable used by the extractor. Accepted values are py, python and python3. Use this setting with caution, the Python extractor requires Python 3 to run.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(py|python|python3)$"
+                                }
+                              }
+                            }
+                          ],
+                          "ruby" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\ruby",
+                              "extractor_options" : {
+                                "trap" : {
+                                  "title" : "Options pertaining to TRAP.",
+                                  "description" : "Options pertaining to TRAP.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "compression" : {
+                                      "title" : "Controls compression for the TRAP files written by the extractor.",
+                                      "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'gzip' (the default, to write gzip-compressed TRAP) 'zstd' (to write Zstandard-compressed TRAP) and 'none' (to write uncompressed TRAP).\n",
+                                      "type" : "string",
+                                      "pattern" : "^(none|gzip|zstd)$"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          ],
+                          "rust" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\rust",
+                              "extractor_options" : {
+                                "trap" : {
+                                  "title" : "Options pertaining to TRAP.",
+                                  "description" : "Options pertaining to TRAP.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "compression" : {
+                                      "title" : "Controls compression for the TRAP files written by the extractor.",
+                                      "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'gzip' (to write gzip-compressed TRAP) 'zstd' (to write Zstandard-compressed TRAP) and 'none' (the default, to write uncompressed TRAP).\n",
+                                      "type" : "string",
+                                      "pattern" : "^(none|gzip|zstd)$"
+                                    }
+                                  }
+                                },
+                                "cargo_target_dir" : {
+                                  "title" : "Directory to use for cargo output files.",
+                                  "description" : "This value is an optional path to use as `CARGO_TARGET_DIR` for the internal cargo commands the extractor uses. Pointing it to a persistent directory may reduce execution time of consecutive extractor runs. By default, a new scratch directory is used for each run.\n",
+                                  "type" : "string"
+                                },
+                                "cargo_target" : {
+                                  "title" : "Target architecture",
+                                  "description" : "Target architecture to use for analysis, analogous to `cargo --target`. By default the host architecture is used.\n",
+                                  "type" : "string"
+                                },
+                                "cargo_features" : {
+                                  "title" : "Cargo features to turn on",
+                                  "description" : "Comma-separated list of features to turn on. By default all features are enabled. If any features are specified, then only those features are enabled. The `default` feature must be explicitly specified if only default features are desired. Can be repeated.\n",
+                                  "type" : "array"
+                                },
+                                "cargo_cfg_overrides" : {
+                                  "title" : "Cargo cfg overrides",
+                                  "description" : "Comma-separated list of cfg settings to enable, or disable if prefixed with `-`. Can be repeated.\n",
+                                  "type" : "array"
+                                },
+                                "logging" : {
+                                  "title" : "Options pertaining to logging.",
+                                  "description" : "Options pertaining to logging.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "verbosity" : {
+                                      "title" : "Extractor logging verbosity level.",
+                                      "description" : "Controls the level of verbosity of the extractor. The supported levels are (in order of increasing verbosity):\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+                                      "type" : "string",
+                                      "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+                                    },
+                                    "flamegraph" : {
+                                      "title" : "[Experimental] File path for write flame graph log",
+                                      "description" : "Collect flame graph data using the `tracing-flame` crate. To render a flame graph or chart, run the `inferno-flamegraph` command. See also: https://crates.io/crates/tracing-flame\n",
+                                      "type" : "string"
+                                    }
+                                  }
+                                },
+                                "extract_dependencies_as_source" : {
+                                  "title" : "Extract dependencies as source code",
+                                  "description" : "Extract the full source code of dependencies instead of only extracting signatures.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                }
+                              }
+                            }
+                          ],
+                          "swift" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\swift"
+                            }
+                          ],
+                          "xml" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\xml"
+                            }
+                          ],
+                          "yaml" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\yaml"
+                            }
+                          ]
+                        }
+                      }
+[2025-10-14 16:36:40] [PROGRESS] database init> Calculating baseline information in C:\Users\thipp\vuln_analysis\ChatGPT
+[2025-10-14 16:36:40] [SPAMMY] database init> Ignoring the following directories when processing baseline information: .git, .hg, .svn.
+[2025-10-14 16:36:40] [DETAILS] database init> Running command in C:\Users\thipp\vuln_analysis\ChatGPT: C:\Users\thipp\codeql-win64\codeql\tools\win64\scc.exe --by-file --exclude-dir .git,.hg,.svn --format json --no-large --no-min .
+[2025-10-14 16:36:42] Using configure-baseline script C:\Users\thipp\codeql-win64\codeql\actions\tools\configure-baseline.cmd.
+[2025-10-14 16:36:42] [PROGRESS] database init> Running command in C:\Users\thipp\vuln_analysis\ChatGPT: [C:\Users\thipp\codeql-win64\codeql\actions\tools\configure-baseline.cmd]
+[2025-10-14 16:36:42] [SPAMMY] database init> Ignored an additional 5 files when processing baseline information for YAML due to paths and paths-ignore configuration.
+[2025-10-14 16:36:42] [SPAMMY] database init> Found 9 baseline files for python.
+[2025-10-14 16:36:42] [SPAMMY] database init> Found 2 baseline files for actions.
+[2025-10-14 16:36:42] [PROGRESS] database init> Calculated baseline information for languages: actions, python (1.7s).
+[2025-10-14 16:36:43] [PROGRESS] database init> Resolving extractor python.
+[2025-10-14 16:36:43] [DETAILS] database init> Found candidate extractor root for python: C:\Users\thipp\codeql-win64\codeql\python.
+[2025-10-14 16:36:43] [PROGRESS] database init> Successfully loaded extractor Python (python) from C:\Users\thipp\codeql-win64\codeql\python.
+[2025-10-14 16:36:43] [PROGRESS] database init> Created skeleton CodeQL database at C:\Users\thipp\vuln_analysis\db-chatgpt. This in-progress database is ready to be populated by an extractor.
+[2025-10-14 16:36:43] Plumbing command codeql database init completed.
+[2025-10-14 16:36:43] [PROGRESS] database create> Running build command: []
+[2025-10-14 16:36:43] Running plumbing command: codeql database trace-command --working-dir=C:\Users\thipp\vuln_analysis\ChatGPT --index-traceless-dbs --no-db-cluster -- C:\Users\thipp\vuln_analysis\db-chatgpt
+[2025-10-14 16:36:43] Using autobuild script C:\Users\thipp\codeql-win64\codeql\python\tools\autobuild.cmd.
+[2025-10-14 16:36:43] [PROGRESS] database trace-command> Running command in C:\Users\thipp\vuln_analysis\ChatGPT: [C:\Users\thipp\codeql-win64\codeql\python\tools\autobuild.cmd]
+[2025-10-14 16:36:44] [build-stdout] Python 3.11.7
+[2025-10-14 16:36:44] [build-stderr] No suitable Python runtime found
+[2025-10-14 16:36:44] [build-stderr] Pass --list (-0) to see all detected environments on your machine
+[2025-10-14 16:36:44] [build-stderr] or set environment variable PYLAUNCHER_ALLOW_INSTALL to use winget
+[2025-10-14 16:36:44] [build-stderr] or open the Microsoft Store to the requested version.
+[2025-10-14 16:36:45] [build-stdout] Source root appears to be the real root.
+[2025-10-14 16:36:45] [build-stdout] Will try to guess Python version, as it was not specified in `lgtm.yml`
+[2025-10-14 16:36:45] [build-stdout] Trying to guess Python version based on Trove classifiers in setup.py
+[2025-10-14 16:36:45] [build-stdout] Found Trove classifier for Python 3 in setup.py -- will use that version
+[2025-10-14 16:36:45] [build-stdout] Trying to guess Python version based on installed versions
+[2025-10-14 16:36:45] [build-stdout] Wanted to run Python 2, but it is not available. Using Python 3 instead
+[2025-10-14 16:36:45] [build-stdout] This script is running Python 3, but Python 2 is also available (as 'py -3')
+[2025-10-14 16:36:45] [build-stdout] Calling py -3 -S C:\Users\thipp\codeql-win64\codeql\python\tools\python_tracer.py --verbosity 3 -z all -c C:\Users\thipp\vuln_analysis\db-chatgpt\working\trap_cache -R C:\Users\thipp\vuln_analysis\ChatGPT
+[2025-10-14 16:36:46] [build-stdout] Python 3.11.7
+[2025-10-14 16:36:46] [build-stdout] INFO: The Python extractor has recently stopped extracting the standard library by default. If you encounter problems, please let us know by submitting an issue to https://github.com/github/codeql. It is possible to re-enable extraction of the standard library by setting the environment variable CODEQL_EXTRACTOR_PYTHON_EXTRACT_STDLIB.
+[2025-10-14 16:36:47] [build-stdout] [INFO] Extraction will use the Python 3 standard library.
+[2025-10-14 16:36:47] [build-stdout] [INFO] sys_path is: ['C:\\Users\\thipp\\codeql-win64\\codeql\\python\\tools', 'C:\\Users\\thipp\\AppData\\Local\\Programs\\Python\\Python311\\python311.zip', 'C:\\Users\\thipp\\AppData\\Local\\Programs\\Python\\Python311\\DLLs', 'C:\\Users\\thipp\\AppData\\Local\\Programs\\Python\\Python311\\Lib', 'C:\\Users\\thipp\\AppData\\Local\\Programs\\Python\\Python311']
+[2025-10-14 16:36:47] [build-stdout] [INFO] Python version 3.11.7
+[2025-10-14 16:36:47] [build-stdout] [INFO] Python extractor version 7.1.4
+[2025-10-14 16:36:50] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\ChatGPT\setup.py in 202ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [15] Extracted folder C:\Users\thipp\vuln_analysis\ChatGPT\src\revChatGPT in 15ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [11] Extracted file C:\Users\thipp\vuln_analysis\ChatGPT\src\revChatGPT\version.py in 87ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [15] Extracted folder C:\Users\thipp\vuln_analysis\ChatGPT\src in 11ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [15] Extracted folder C:\Users\thipp\vuln_analysis\ChatGPT\tests in 7ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [15] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\pathlib.py
+[2025-10-14 16:36:50] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\ChatGPT\src\revChatGPT\__init__.py in 180ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\ChatGPT\src\revChatGPT\__main__.py in 201ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [4] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\argparse.py
+[2025-10-14 16:36:50] [build-stdout] [INFO] [15] Extracted module sys in 2ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [11] Extracted file C:\Users\thipp\vuln_analysis\ChatGPT\tests\test_recipient.py in 153ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [4] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\asyncio\__init__.py
+[2025-10-14 16:36:50] [build-stdout] [INFO] [15] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\asyncio in 4ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [3] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\json in 7ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [16] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py
+[2025-10-14 16:36:50] [build-stdout] [INFO] [4] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\re\__init__.py
+[2025-10-14 16:36:50] [build-stdout] [INFO] [15] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\typing.py
+[2025-10-14 16:36:50] [build-stdout] [INFO] [11] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\re in 0ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [6] Extracted file C:\Users\thipp\vuln_analysis\ChatGPT\src\revChatGPT\utils.py in 393ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [3] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\enum.py
+[2025-10-14 16:36:50] [build-stdout] [INFO] [16] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\platform.py
+[2025-10-14 16:36:50] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\ChatGPT\src\revChatGPT\typings.py in 505ms
+[2025-10-14 16:36:50] [build-stdout] [INFO] [12] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\os.py
+[2025-10-14 16:36:51] [build-stdout] [INFO] [4] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\importlib\resources\__init__.py
+[2025-10-14 16:36:51] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\ChatGPT\src\revChatGPT\V3.py in 1246ms
+[2025-10-14 16:36:51] [build-stdout] [INFO] [15] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py
+[2025-10-14 16:36:51] [build-stdout] [INFO] [11] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\importlib in 3ms
+[2025-10-14 16:36:51] [build-stdout] [INFO] [9] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\importlib\resources in 5ms
+[2025-10-14 16:36:53] [build-stdout] [INFO] [6] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\random.py
+[2025-10-14 16:36:53] [build-stdout] [INFO] [3] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\__future__.py
+[2025-10-14 16:36:53] [build-stdout] [INFO] [16] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\subprocess.py
+[2025-10-14 16:36:53] [build-stdout] [INFO] [5] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\base64.py
+[2025-10-14 16:36:53] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\ChatGPT\src\revChatGPT\V1.py in 2649ms
+[2025-10-14 16:36:53] [build-stdout] [INFO] [12] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\tempfile.py
+[2025-10-14 16:36:53] [build-stdout] [INFO] [1] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py
+[2025-10-14 16:36:53] [build-stdout] [INFO] [15] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\functools.py
+[2025-10-14 16:36:53] [build-stdout] [INFO] [2] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\contextlib.py
+[2025-10-14 16:36:53] [build-stdout] [INFO] [8] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\secrets.py
+[2025-10-14 16:36:53] [build-stdout] [INFO] [14] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\uuid.py
+[2025-10-14 16:36:53] [build-stdout] [INFO] [7] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\logging in 4ms
+[2025-10-14 16:36:53] [build-stdout] [INFO] [4] Extracted module time in 19ms
+[2025-10-14 16:36:53] [build-stdout] [INFO] [10] Extracted module binascii in 18ms
+[2025-10-14 16:36:53] [build-stdout] [INFO] Processed 42 modules in 6.48s
+[2025-10-14 16:36:53] Plumbing command codeql database trace-command completed.
+[2025-10-14 16:36:53] [PROGRESS] database create> Finalizing database at C:\Users\thipp\vuln_analysis\db-chatgpt.
+[2025-10-14 16:36:53] Running plumbing command: codeql database finalize --no-db-cluster -- C:\Users\thipp\vuln_analysis\db-chatgpt
+[2025-10-14 16:36:53] Using pre-finalize script C:\Users\thipp\codeql-win64\codeql\python\tools\pre-finalize.cmd.
+[2025-10-14 16:36:53] [PROGRESS] database finalize> Running pre-finalize script C:\Users\thipp\codeql-win64\codeql\python\tools\pre-finalize.cmd in C:\Users\thipp\vuln_analysis\ChatGPT.
+[2025-10-14 16:36:53] Running plumbing command: codeql database trace-command --working-dir=C:\Users\thipp\vuln_analysis\ChatGPT --no-tracing -- C:\Users\thipp\vuln_analysis\db-chatgpt C:\Users\thipp\codeql-win64\codeql\python\tools\pre-finalize.cmd
+[2025-10-14 16:36:53] [PROGRESS] database trace-command> Running command in C:\Users\thipp\vuln_analysis\ChatGPT: [C:\Users\thipp\codeql-win64\codeql\python\tools\pre-finalize.cmd]
+[2025-10-14 16:36:56] [build-stderr] Scanning for files in C:\Users\thipp\vuln_analysis\ChatGPT...
+[2025-10-14 16:36:57] [build-stderr] C:\Users\thipp\vuln_analysis\db-chatgpt: Indexing files in in C:\Users\thipp\vuln_analysis\ChatGPT...
+[2025-10-14 16:36:57] [build-stderr] Running command in C:\Users\thipp\vuln_analysis\ChatGPT: [C:\Users\thipp\codeql-win64\codeql\yaml\tools\index-files.cmd, C:\Users\thipp\vuln_analysis\db-chatgpt\working\files-to-index12331692481519729843.list]
+[2025-10-14 16:36:58] Plumbing command codeql database trace-command completed.
+[2025-10-14 16:36:58] [PROGRESS] database finalize> Pre-finalize script C:\Users\thipp\codeql-win64\codeql\python\tools\pre-finalize.cmd completed in 5096 ms.
+[2025-10-14 16:36:58] [PROGRESS] database finalize> Running TRAP import for CodeQL database at C:\Users\thipp\vuln_analysis\db-chatgpt...
+[2025-10-14 16:36:58] Running plumbing command: codeql dataset import --dbscheme=C:\Users\thipp\codeql-win64\codeql\python\semmlecode.python.dbscheme -- C:\Users\thipp\vuln_analysis\db-chatgpt\db-python C:\Users\thipp\vuln_analysis\db-chatgpt\trap\python
+[2025-10-14 16:36:59] Clearing disk cache since the version file C:\Users\thipp\vuln_analysis\db-chatgpt\db-python\default\cache\version does not exist
+[2025-10-14 16:36:59] Tuple pool not found. Clearing relations with cached strings
+[2025-10-14 16:36:59] Trimming disk cache at C:\Users\thipp\vuln_analysis\db-chatgpt\db-python\default\cache in mode clear.
+[2025-10-14 16:36:59] Sequence stamp origin is -5992853684125941212
+[2025-10-14 16:36:59] Pausing evaluation to hard-clear memory at sequence stamp o+0
+[2025-10-14 16:36:59] Unpausing evaluation
+[2025-10-14 16:36:59] Pausing evaluation to quickly trim disk at sequence stamp o+1
+[2025-10-14 16:36:59] Unpausing evaluation
+[2025-10-14 16:36:59] Pausing evaluation to zealously trim disk at sequence stamp o+2
+[2025-10-14 16:36:59] Unpausing evaluation
+[2025-10-14 16:36:59] Trimming completed (24ms): Purged everything.
+[2025-10-14 16:36:59] Scanning for files in C:\Users\thipp\vuln_analysis\db-chatgpt\trap\python
+[2025-10-14 16:36:59] Found 39 TRAP files (1.14 MiB)
+[2025-10-14 16:36:59] [PROGRESS] dataset import> Importing TRAP files
+[2025-10-14 16:37:00] Importing $files.L0COq7l58yd9qPenyQfGCevxTeI=.trap.gz (1 of 39)
+[2025-10-14 16:37:00] Importing $files.Tloq8T9-QJ4h196iAWuzT7QInRI=.trap.gz (2 of 39)
+[2025-10-14 16:37:00] Importing $files.UW1WWS0pXmHPLAwdirhsJ4-MEQo=.trap.gz (3 of 39)
+[2025-10-14 16:37:00] Importing $files.W3JfymDHCh78Ksy24uu7DXWVKOk=.trap.gz (4 of 39)
+[2025-10-14 16:37:00] Importing $files.qUKSzs3ry6lm0upneX_ZxElPbko=.trap.gz (5 of 39)
+[2025-10-14 16:37:00] Importing $files.uh4XpC2rkOpTf7wGTYZpp8MIRXA=.trap.gz (6 of 39)
+[2025-10-14 16:37:00] Importing $files.uuBqZG_02UiKByDhBFHVpzLKrIo=.trap.gz (7 of 39)
+[2025-10-14 16:37:00] Importing $flags.P3xeK4QJE4S1ETcarqhDT9PrFiY=.trap.gz (8 of 39)
+[2025-10-14 16:37:00] Importing $interpreter3.KCUSR39pbX-xW5lATgtTipZZ-L0=.trap.gz (9 of 39)
+[2025-10-14 16:37:00] Importing $stdlib_33.JXuZJdLtRcqxMXW3Kot5FBKrgQw=.trap (10 of 39)
+[2025-10-14 16:37:01] Importing FUNDING.yml.trap.gz (11 of 39)
+[2025-10-14 16:37:01] Importing bug_report.yml.trap.gz (12 of 39)
+[2025-10-14 16:37:01] Importing config.yml.trap.gz (13 of 39)
+[2025-10-14 16:37:01] Importing feature_request.yml.trap.gz (14 of 39)
+[2025-10-14 16:37:01] Importing codeql.yml.trap.gz (15 of 39)
+[2025-10-14 16:37:01] Importing python-publish.yml.trap.gz (16 of 39)
+[2025-10-14 16:37:01] Importing .pre-commit-config.yaml.trap.gz (17 of 39)
+[2025-10-14 16:37:01] Importing V1.py.6A8U2fgegvsz9z0IUI4VZGXoNSU=.trap.gz (18 of 39)
+[2025-10-14 16:37:01] Importing V3.py.ABGFi7E6oidYpwGAG4kZzaydkBI=.trap.gz (19 of 39)
+[2025-10-14 16:37:01] Importing __init__.py.WXS3Hs6WKPP3rVx06AF4DY2sfvE=.trap.gz (20 of 39)
+[2025-10-14 16:37:01] Importing __main__.py.Ct3NOdefdtBTUpVflmPattNBjoU=.trap.gz (21 of 39)
+[2025-10-14 16:37:01] Importing asyncio.2JrfwcbavajmopUKhPnli6FfTGQ=.trap.gz (22 of 39)
+[2025-10-14 16:37:01] Importing binascii.UsXjeXlkT1-iFu0oSR9QEOJqwL8=.trap.gz (23 of 39)
+[2025-10-14 16:37:01] Importing importlib.1_l1OEVF_UpewcIFbPrbAfT8Jos=.trap.gz (24 of 39)
+[2025-10-14 16:37:01] Importing json.qU2-P7Z67B11Fn0TyndYTfIWdKI=.trap.gz (25 of 39)
+[2025-10-14 16:37:01] Importing logging.DgqIHpPw0UmPwtMuJDKf533Fnx4=.trap.gz (26 of 39)
+[2025-10-14 16:37:01] Importing metadata.trap.gz (27 of 39)
+[2025-10-14 16:37:01] Importing re.gDUTHVjuDZGuYARiXivMD_MxeUQ=.trap.gz (28 of 39)
+[2025-10-14 16:37:01] Importing resources.GwI-wtChE6McsTq8tsAfRp6fUok=.trap.gz (29 of 39)
+[2025-10-14 16:37:01] Importing revChatGPT.xfY1FOunNKkv2-si4BzIFRWFGHA=.trap.gz (30 of 39)
+[2025-10-14 16:37:01] Importing setup.py.NHt-uuMOce55Pi-h-tIp71m2VUo=.trap.gz (31 of 39)
+[2025-10-14 16:37:01] Importing src.4AnHCdb5nyI_kqA53nk3QTIfmV0=.trap.gz (32 of 39)
+[2025-10-14 16:37:01] Importing sys.1zZmFGmGRV_E4iR8dNwwO4u-tMg=.trap.gz (33 of 39)
+[2025-10-14 16:37:01] Importing test_recipient.py.Ll3zKBYL2kkT7ETk6yMpZ5S_KEs=.trap.gz (34 of 39)
+[2025-10-14 16:37:01] Importing tests.a9F9VdPH_b4WsQQXgFvcl1ilDUs=.trap.gz (35 of 39)
+[2025-10-14 16:37:01] Importing time.M5i4wtmCDVfMPIYkgYrhQBCYWCM=.trap.gz (36 of 39)
+[2025-10-14 16:37:01] Importing typings.py.Mx6ybmrIEEYm3FV4NKKmME65864=.trap.gz (37 of 39)
+[2025-10-14 16:37:02] Importing utils.py.zVD7oXgPzsQUtU7mMZxp2ubp5vw=.trap.gz (38 of 39)
+[2025-10-14 16:37:02] Importing version.py.lSQUbkVU6_PF-h4aUwGZdSp1CC8=.trap.gz (39 of 39)
+[2025-10-14 16:37:02] [PROGRESS] dataset import> Merging relations
+[2025-10-14 16:37:02] Merging 1 fragment for 'files'.
+[2025-10-14 16:37:02] Merged 64 bytes for 'files'.
+[2025-10-14 16:37:02] Merging 1 fragment for 'folders'.
+[2025-10-14 16:37:02] Merged 76 bytes for 'folders'.
+[2025-10-14 16:37:02] Merging 1 fragment for 'containerparent'.
+[2025-10-14 16:37:02] Merged 109 bytes for 'containerparent'.
+[2025-10-14 16:37:02] Merging 1 fragment for 'py_flags_versioned'.
+[2025-10-14 16:37:02] Merged 180 bytes for 'py_flags_versioned'.
+[2025-10-14 16:37:02] Merging 1 fragment for 'py_cobjects'.
+[2025-10-14 16:37:03] Merged 5555 bytes (5.42 KiB) for 'py_cobjects'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'py_cobjecttypes'.
+[2025-10-14 16:37:03] Merged 7586 bytes (7.41 KiB) for 'py_cobjecttypes'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'py_cobject_sources'.
+[2025-10-14 16:37:03] Merged 7729 bytes (7.55 KiB) for 'py_cobject_sources'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'py_cobjectnames'.
+[2025-10-14 16:37:03] Merged 7911 bytes (7.73 KiB) for 'py_cobjectnames'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'py_cmembers_versioned'.
+[2025-10-14 16:37:03] Merged 6708 bytes (6.55 KiB) for 'py_cmembers_versioned'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'py_special_objects'.
+[2025-10-14 16:37:03] Merged 136 bytes for 'py_special_objects'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'py_citems'.
+[2025-10-14 16:37:03] Merged 540 bytes for 'py_citems'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'ext_rettype'.
+[2025-10-14 16:37:03] Merged 4038 bytes (3.94 KiB) for 'ext_rettype'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'ext_argtype'.
+[2025-10-14 16:37:03] Merged 6820 bytes (6.66 KiB) for 'ext_argtype'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'ext_argreturn'.
+[2025-10-14 16:37:03] Merged 41 bytes for 'ext_argreturn'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'ext_proptype'.
+[2025-10-14 16:37:03] Merged 343 bytes for 'ext_proptype'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'yaml_scalars'.
+[2025-10-14 16:37:03] Merged 1146 bytes (1.12 KiB) for 'yaml_scalars'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'yaml'.
+[2025-10-14 16:37:03] Merged 3311 bytes (3.23 KiB) for 'yaml'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'locations_default'.
+[2025-10-14 16:37:03] Merged 3033 bytes (2.96 KiB) for 'locations_default'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'yaml_locations'.
+[2025-10-14 16:37:03] Merged 1122 bytes (1.10 KiB) for 'yaml_locations'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'py_Modules'.
+[2025-10-14 16:37:03] Merged 37 bytes for 'py_Modules'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'py_module_path'.
+[2025-10-14 16:37:03] Merged 65 bytes for 'py_module_path'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'variable'.
+[2025-10-14 16:37:03] Merged 3271 bytes (3.19 KiB) for 'variable'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'py_extracted_version'.
+[2025-10-14 16:37:03] Merged 39 bytes for 'py_extracted_version'.
+[2025-10-14 16:37:03] Merging 1 fragment for 'py_stmt_lists'.
+[2025-10-14 16:37:04] Merged 1658 bytes (1.62 KiB) for 'py_stmt_lists'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_stmts'.
+[2025-10-14 16:37:04] Merged 5614 bytes (5.48 KiB) for 'py_stmts'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_scopes'.
+[2025-10-14 16:37:04] Merged 9560 bytes (9.34 KiB) for 'py_scopes'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_exprs'.
+[2025-10-14 16:37:04] Merged 30067 bytes (29.36 KiB) for 'py_exprs'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_strs'.
+[2025-10-14 16:37:04] Merged 8543 bytes (8.34 KiB) for 'py_strs'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_alias_lists'.
+[2025-10-14 16:37:04] Merged 204 bytes for 'py_alias_lists'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_aliases'.
+[2025-10-14 16:37:04] Merged 214 bytes for 'py_aliases'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_ints'.
+[2025-10-14 16:37:04] Merged 125 bytes for 'py_ints'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_variables'.
+[2025-10-14 16:37:04] Merged 6450 bytes (6.30 KiB) for 'py_variables'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_expr_contexts'.
+[2025-10-14 16:37:04] Merged 11311 bytes (11.05 KiB) for 'py_expr_contexts'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_bools'.
+[2025-10-14 16:37:04] Merged 198 bytes for 'py_bools'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_arguments'.
+[2025-10-14 16:37:04] Merged 306 bytes for 'py_arguments'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_expr_lists'.
+[2025-10-14 16:37:04] Merged 4948 bytes (4.83 KiB) for 'py_expr_lists'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_numbers'.
+[2025-10-14 16:37:04] Merged 857 bytes for 'py_numbers'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_Functions'.
+[2025-10-14 16:37:04] Merged 329 bytes for 'py_Functions'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_parameter_lists'.
+[2025-10-14 16:37:04] Merged 305 bytes for 'py_parameter_lists'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_operators'.
+[2025-10-14 16:37:04] Merged 247 bytes for 'py_operators'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_cmpop_lists'.
+[2025-10-14 16:37:04] Merged 396 bytes for 'py_cmpop_lists'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_cmpops'.
+[2025-10-14 16:37:04] Merged 535 bytes for 'py_cmpops'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_dict_item_lists'.
+[2025-10-14 16:37:04] Merged 530 bytes for 'py_dict_item_lists'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_dict_items'.
+[2025-10-14 16:37:04] Merged 1600 bytes (1.56 KiB) for 'py_dict_items'.
+[2025-10-14 16:37:04] Merging 1 fragment for 'py_unaryops'.
+[2025-10-14 16:37:05] Merged 194 bytes for 'py_unaryops'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_Classes'.
+[2025-10-14 16:37:05] Merged 81 bytes for 'py_Classes'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_boolops'.
+[2025-10-14 16:37:05] Merged 356 bytes for 'py_boolops'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_exports'.
+[2025-10-14 16:37:05] Merged 115 bytes for 'py_exports'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_flow_bb_node'.
+[2025-10-14 16:37:05] Merged 30604 bytes (29.89 KiB) for 'py_flow_bb_node'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_scope_flow'.
+[2025-10-14 16:37:05] Merged 2790 bytes (2.72 KiB) for 'py_scope_flow'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_successors'.
+[2025-10-14 16:37:05] Merged 19107 bytes (18.66 KiB) for 'py_successors'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_idoms'.
+[2025-10-14 16:37:05] Merged 17352 bytes (16.95 KiB) for 'py_idoms'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_ssa_var'.
+[2025-10-14 16:37:05] Merged 2135 bytes (2.08 KiB) for 'py_ssa_var'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_ssa_defn'.
+[2025-10-14 16:37:05] Merged 1844 bytes (1.80 KiB) for 'py_ssa_defn'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_ssa_use'.
+[2025-10-14 16:37:05] Merged 3527 bytes (3.44 KiB) for 'py_ssa_use'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_true_successors'.
+[2025-10-14 16:37:05] Merged 792 bytes for 'py_true_successors'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_false_successors'.
+[2025-10-14 16:37:05] Merged 802 bytes for 'py_false_successors'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_exception_successors'.
+[2025-10-14 16:37:05] Merged 676 bytes for 'py_exception_successors'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_ssa_phi'.
+[2025-10-14 16:37:05] Merged 342 bytes for 'py_ssa_phi'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'locations_ast'.
+[2025-10-14 16:37:05] Merged 41707 bytes (40.73 KiB) for 'locations_ast'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_scope_location'.
+[2025-10-14 16:37:05] Merged 405 bytes for 'py_scope_location'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_comments'.
+[2025-10-14 16:37:05] Merged 212 bytes for 'py_comments'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_codelines'.
+[2025-10-14 16:37:05] Merged 338 bytes for 'py_codelines'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_commentlines'.
+[2025-10-14 16:37:05] Merged 271 bytes for 'py_commentlines'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_docstringlines'.
+[2025-10-14 16:37:05] Merged 314 bytes for 'py_docstringlines'.
+[2025-10-14 16:37:05] Merging 1 fragment for 'py_alllines'.
+[2025-10-14 16:37:06] Merged 339 bytes for 'py_alllines'.
+[2025-10-14 16:37:06] Merging 1 fragment for 'numlines'.
+[2025-10-14 16:37:06] Merged 93 bytes for 'numlines'.
+[2025-10-14 16:37:06] Merging 1 fragment for 'py_locations'.
+[2025-10-14 16:37:06] Merged 17855 bytes (17.44 KiB) for 'py_locations'.
+[2025-10-14 16:37:06] Merging 1 fragment for 'sourceLocationPrefix'.
+[2025-10-14 16:37:06] Merged 17 bytes for 'sourceLocationPrefix'.
+[2025-10-14 16:37:06] Saving string and id pools to disk.
+[2025-10-14 16:37:06] Finished importing TRAP files.
+[2025-10-14 16:37:06] Read 4.66 MiB of uncompressed TRAP data.
+[2025-10-14 16:37:06] Uncompressed relation data size: 1.20 MiB
+[2025-10-14 16:37:06] Relation data size: 279.42 KiB (merge rate: 80.99 KiB/s)
+[2025-10-14 16:37:06] String pool size: 2.13 MiB
+[2025-10-14 16:37:06] ID pool size: 1.19 MiB
+[2025-10-14 16:37:06] [PROGRESS] dataset import> Finished writing database (relations: 279.42 KiB; string pool: 2.13 MiB).
+[2025-10-14 16:37:06] Pausing evaluation to close the cache at sequence stamp o+141
+[2025-10-14 16:37:06] The disk cache is freshly trimmed; leave it be.
+[2025-10-14 16:37:06] Unpausing evaluation
+[2025-10-14 16:37:06] Plumbing command codeql dataset import completed.
+[2025-10-14 16:37:06] [PROGRESS] database finalize> TRAP import complete (7.9s).
+[2025-10-14 16:37:06] Running plumbing command: codeql database cleanup -- C:\Users\thipp\vuln_analysis\db-chatgpt
+[2025-10-14 16:37:07] [PROGRESS] database cleanup> Cleaning up existing TRAP files after import...
+[2025-10-14 16:37:07] [PROGRESS] database cleanup> TRAP files cleaned up (43ms).
+[2025-10-14 16:37:07] [PROGRESS] database cleanup> Cleaning up scratch directory...
+[2025-10-14 16:37:07] [PROGRESS] database cleanup> Scratch directory cleaned up (19ms).
+[2025-10-14 16:37:07] Running plumbing command: codeql dataset cleanup -- C:\Users\thipp\vuln_analysis\db-chatgpt\db-python
+[2025-10-14 16:37:07] [PROGRESS] dataset cleanup> Cleaning up dataset in C:\Users\thipp\vuln_analysis\db-chatgpt\db-python.
+[2025-10-14 16:37:07] Trimming disk cache at C:\Users\thipp\vuln_analysis\db-chatgpt\db-python\default\cache in mode trim.
+[2025-10-14 16:37:07] Sequence stamp origin is -5992853650212516088
+[2025-10-14 16:37:07] Pausing evaluation to quickly trim memory at sequence stamp o+0
+[2025-10-14 16:37:07] Unpausing evaluation
+[2025-10-14 16:37:07] Pausing evaluation to zealously trim disk at sequence stamp o+1
+[2025-10-14 16:37:07] Unpausing evaluation
+[2025-10-14 16:37:07] Trimming completed (9ms): Trimmed disposable data from cache.
+[2025-10-14 16:37:07] Pausing evaluation to close the cache at sequence stamp o+2
+[2025-10-14 16:37:07] The disk cache is freshly trimmed; leave it be.
+[2025-10-14 16:37:07] Unpausing evaluation
+[2025-10-14 16:37:07] [PROGRESS] dataset cleanup> Trimmed disposable data from cache.
+[2025-10-14 16:37:07] [PROGRESS] dataset cleanup> Finalizing dataset in C:\Users\thipp\vuln_analysis\db-chatgpt\db-python
+[2025-10-14 16:37:07] [DETAILS] dataset cleanup> Finished deleting ID pool from C:\Users\thipp\vuln_analysis\db-chatgpt\db-python (7ms).
+[2025-10-14 16:37:07] Plumbing command codeql dataset cleanup completed.
+[2025-10-14 16:37:07] Plumbing command codeql database cleanup completed with status 0.
+[2025-10-14 16:37:07] [PROGRESS] database finalize> Finished zipping source archive (27.89 KiB).
+[2025-10-14 16:37:07] Plumbing command codeql database finalize completed.
+[2025-10-14 16:37:07] [PROGRESS] database create> Successfully created database at C:\Users\thipp\vuln_analysis\db-chatgpt.
+[2025-10-14 16:37:07] Terminating normally.

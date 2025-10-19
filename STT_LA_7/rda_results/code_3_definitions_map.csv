@@ -1,0 +1,45 @@
+Definition_ID,Line_Number,Variable
+D1,13,int total_books
+D2,18,int total_members
+D3,27,"printf(""\n"
+D4,49,int exists
+D5,52,exists
+D6,64,book_ids[total_books]
+D7,69,else if(choice
+D8,79,else if(choice
+D9,86,int exists
+D10,89,exists
+D11,99,member_ids[total_members]
+D12,101,borrowed_books[total_members]
+D13,105,else if(choice
+D14,115,else if(choice
+D15,121,int member_index
+D16,122,int book_index
+D17,129,member_index
+D18,135,book_index
+D19,151,else if(choice
+D20,157,int member_index
+D21,158,int book_index
+D22,165,member_index
+D23,171,book_index
+D24,187,else if(choice
+D25,189,int found
+D26,195,found
+D27,201,else if(choice
+D28,203,int found
+D29,209,found
+D30,215,else if(choice
+D31,219,int temp
+D32,220,book_copies[j]
+D33,221,book_copies[j+1]
+D34,223,int temp_id
+D35,224,book_ids[j]
+D36,225,book_ids[j+1]
+D37,236,else if(choice
+D38,240,int temp
+D39,241,member_ids[j]
+D40,242,member_ids[j+1]
+D41,249,int temp_borrowed
+D42,250,borrowed_books[j]
+D43,251,borrowed_books[j+1]
+D44,257,else if(choice

@@ -1,0 +1,1180 @@
+[2025-10-14 11:51:10] This is codeql database create db-accelerate --language=python --source-root=.\accelerate
+[2025-10-14 11:51:10] Log file was started late.
+[2025-10-14 11:51:10] [PROGRESS] database create> Initializing database at C:\Users\thipp\vuln_analysis\db-accelerate.
+[2025-10-14 11:51:10] Running plumbing command: codeql database init --language=python --extractor-options-verbosity=1 --qlconfig-file=C:\Users\thipp\vuln_analysis\qlconfig.yml --source-root=C:\Users\thipp\vuln_analysis\accelerate --allow-missing-source-root=false --allow-already-existing -- C:\Users\thipp\vuln_analysis\db-accelerate
+[2025-10-14 11:51:10] Calling plumbing command: codeql resolve languages --extractor-options-verbosity=1 --format=betterjson
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Scanning for [codeql-extractor.yml] from C:\Users\thipp\codeql-win64\codeql\.codeqlmanifest.json
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\actions\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\cpp\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\csharp\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\csv\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\go\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\html\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\java\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\javascript\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\properties\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\python\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\ruby\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\rust\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\swift\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\xml\codeql-extractor.yml.
+[2025-10-14 11:51:11] [DETAILS] resolve languages> Parsing C:\Users\thipp\codeql-win64\codeql\yaml\codeql-extractor.yml.
+[2025-10-14 11:51:12] Plumbing command codeql resolve languages completed:
+                      {
+                        "aliases" : {
+                          "c" : "cpp",
+                          "c++" : "cpp",
+                          "c-c++" : "cpp",
+                          "c-cpp" : "cpp",
+                          "c#" : "csharp",
+                          "java-kotlin" : "java",
+                          "kotlin" : "java",
+                          "javascript-typescript" : "javascript",
+                          "typescript" : "javascript"
+                        },
+                        "extractors" : {
+                          "actions" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\actions",
+                              "extractor_options" : { }
+                            }
+                          ],
+                          "cpp" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\cpp",
+                              "extractor_options" : {
+                                "scale_timeouts" : {
+                                  "title" : "Value to scale compiler introspection timeouts with",
+                                  "description" : "The extractor attempts to determine what compiler the source code being extracted is compiled with. To this end the extractor makes additional calls to the compiler, some of which are expected to return within a certain fixed time (either 10s or 15s). On some systems that are under high load this time might be too short, and can be scaled up using this option.\n",
+                                  "type" : "string",
+                                  "pattern" : "[0-9]+"
+                                },
+                                "log_verbosity" : {
+                                  "title" : "Verbosity of the extractor logging",
+                                  "description" : "Set the verbosity of the extractor logging to 'quiet' (0), 'normal' (1), 'chatty' (2), or 'noisy' (3). The default is 'normal'.\n",
+                                  "type" : "string",
+                                  "pattern" : "[0-3]"
+                                }
+                              }
+                            }
+                          ],
+                          "csharp" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\csharp",
+                              "extractor_options" : {
+                                "trap" : {
+                                  "title" : "Options pertaining to TRAP.",
+                                  "description" : "Options pertaining to TRAP.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "compression" : {
+                                      "title" : "Controls compression for the TRAP files written by the extractor.",
+                                      "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'brotli' (the default, to write brotli-compressed TRAP), 'gzip', and 'none' (to write uncompressed TRAP).\n",
+                                      "type" : "string",
+                                      "pattern" : "^(none|gzip|brotli)$"
+                                    }
+                                  }
+                                },
+                                "buildless" : {
+                                  "title" : "DEPRECATED - Whether to use buildless (standalone) extraction.",
+                                  "description" : "DEPRECATED: Use `--build-mode none` instead.\nA value indicating, which type of extraction the autobuilder should perform. If 'true', then the standalone extractor will be used, otherwise tracing extraction will be performed. The default is 'false'. Note that buildless extraction will generally yield less accurate analysis results, and should only be used in cases where it is not possible to build the code (for example if it uses inaccessible dependencies).\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                },
+                                "logging" : {
+                                  "title" : "Options pertaining to logging.",
+                                  "description" : "Options pertaining to logging.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "verbosity" : {
+                                      "title" : "Extractor logging verbosity level.",
+                                      "description" : "Controls the level of verbosity of the extractor. The supported levels are (in order of increasing verbosity):\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+                                      "type" : "string",
+                                      "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+                                    }
+                                  }
+                                },
+                                "binlog" : {
+                                  "title" : "Binlog",
+                                  "description" : "[EXPERIMENTAL] The value is a path to the MsBuild binary log file that should be extracted. This option only works when `--build-mode none` is also specified.\n",
+                                  "type" : "array"
+                                }
+                              }
+                            }
+                          ],
+                          "csv" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\csv"
+                            }
+                          ],
+                          "go" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\go",
+                              "extractor_options" : {
+                                "extract_tests" : {
+                                  "title" : "Whether to include Go test files in the CodeQL database.",
+                                  "description" : "A value indicating whether Go test files should be included in the CodeQL database. The default is 'false'.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                },
+                                "extract_vendor_dirs" : {
+                                  "title" : "Whether to include Go vendor directories in the CodeQL database.",
+                                  "description" : "A value indicating whether Go vendor directories should be included in the CodeQL database. The default is 'false'.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                }
+                              }
+                            }
+                          ],
+                          "html" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\html"
+                            }
+                          ],
+                          "java" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\java",
+                              "extractor_options" : {
+                                "exclude" : {
+                                  "title" : "A glob excluding files from analysis.",
+                                  "description" : "A glob indicating what files to exclude from the analysis. This accepts glob patterns that are supported by Java's 'getPathMatcher' implementation.\n",
+                                  "type" : "string"
+                                },
+                                "add_prefer_source" : {
+                                  "title" : "Whether to always prefer source files over class files.",
+                                  "description" : "A value indicating whether source files should be preferred over class files. If set to 'true', the extraction adds '-Xprefer:source' to the javac command line. If set to 'false', the extraction uses the default javac behavior ('-Xprefer:newer'). The default is 'true'.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                },
+                                "buildless" : {
+                                  "title" : "Whether to use buildless (standalone) extraction (experimental).",
+                                  "description" : "A value indicating, which type of extraction the autobuilder should perform. If 'true', then the standalone extractor will be used, otherwise tracing extraction will be performed. The default is 'false'. Note that buildless extraction will generally yield less accurate analysis results, and should only be used in cases where it is not possible to build the code (for example if it uses inaccessible dependencies).\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                },
+                                "buildless_dependency_dir" : {
+                                  "title" : "The path where buildless (standalone) extraction should keep dependencies.",
+                                  "description" : "If set, the buildless (standalone) extractor will store dependencies in this directory.\n",
+                                  "type" : "string"
+                                },
+                                "minimize_dependency_jars" : {
+                                  "title" : "Whether to rewrite and minimize downloaded JAR dependencies (experimental).",
+                                  "description" : "If 'true', JAR dependencies downloaded during extraction will be rewritten to remove unneeded data, such as method bodies. The default is 'false'.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                }
+                              }
+                            }
+                          ],
+                          "javascript" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\javascript",
+                              "extractor_options" : {
+                                "skip_types" : {
+                                  "title" : "Skip type extraction for TypeScript",
+                                  "description" : "Whether to skip the extraction of types in a TypeScript application",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                }
+                              }
+                            }
+                          ],
+                          "properties" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\properties"
+                            }
+                          ],
+                          "python" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\python",
+                              "extractor_options" : {
+                                "logging" : {
+                                  "title" : "Options pertaining to logging.",
+                                  "description" : "Options pertaining to logging.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "verbosity" : {
+                                      "title" : "Python extractor logging verbosity level.",
+                                      "description" : "Controls the level of verbosity of the CodeQL Python extractor.\nThe supported levels are (in order of increasing verbosity):\n\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+                                      "type" : "string",
+                                      "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+                                    }
+                                  }
+                                },
+                                "python_executable_name" : {
+                                  "title" : "Controls the name of the Python executable used by the Python extractor.",
+                                  "description" : "The Python extractor uses platform-dependent heuristics to determine the name of the Python executable to use. Specifying a value for this option overrides the name of the Python executable used by the extractor. Accepted values are py, python and python3. Use this setting with caution, the Python extractor requires Python 3 to run.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(py|python|python3)$"
+                                }
+                              }
+                            }
+                          ],
+                          "ruby" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\ruby",
+                              "extractor_options" : {
+                                "trap" : {
+                                  "title" : "Options pertaining to TRAP.",
+                                  "description" : "Options pertaining to TRAP.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "compression" : {
+                                      "title" : "Controls compression for the TRAP files written by the extractor.",
+                                      "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'gzip' (the default, to write gzip-compressed TRAP) 'zstd' (to write Zstandard-compressed TRAP) and 'none' (to write uncompressed TRAP).\n",
+                                      "type" : "string",
+                                      "pattern" : "^(none|gzip|zstd)$"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          ],
+                          "rust" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\rust",
+                              "extractor_options" : {
+                                "trap" : {
+                                  "title" : "Options pertaining to TRAP.",
+                                  "description" : "Options pertaining to TRAP.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "compression" : {
+                                      "title" : "Controls compression for the TRAP files written by the extractor.",
+                                      "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'gzip' (to write gzip-compressed TRAP) 'zstd' (to write Zstandard-compressed TRAP) and 'none' (the default, to write uncompressed TRAP).\n",
+                                      "type" : "string",
+                                      "pattern" : "^(none|gzip|zstd)$"
+                                    }
+                                  }
+                                },
+                                "cargo_target_dir" : {
+                                  "title" : "Directory to use for cargo output files.",
+                                  "description" : "This value is an optional path to use as `CARGO_TARGET_DIR` for the internal cargo commands the extractor uses. Pointing it to a persistent directory may reduce execution time of consecutive extractor runs. By default, a new scratch directory is used for each run.\n",
+                                  "type" : "string"
+                                },
+                                "cargo_target" : {
+                                  "title" : "Target architecture",
+                                  "description" : "Target architecture to use for analysis, analogous to `cargo --target`. By default the host architecture is used.\n",
+                                  "type" : "string"
+                                },
+                                "cargo_features" : {
+                                  "title" : "Cargo features to turn on",
+                                  "description" : "Comma-separated list of features to turn on. By default all features are enabled. If any features are specified, then only those features are enabled. The `default` feature must be explicitly specified if only default features are desired. Can be repeated.\n",
+                                  "type" : "array"
+                                },
+                                "cargo_cfg_overrides" : {
+                                  "title" : "Cargo cfg overrides",
+                                  "description" : "Comma-separated list of cfg settings to enable, or disable if prefixed with `-`. Can be repeated.\n",
+                                  "type" : "array"
+                                },
+                                "logging" : {
+                                  "title" : "Options pertaining to logging.",
+                                  "description" : "Options pertaining to logging.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "verbosity" : {
+                                      "title" : "Extractor logging verbosity level.",
+                                      "description" : "Controls the level of verbosity of the extractor. The supported levels are (in order of increasing verbosity):\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+                                      "type" : "string",
+                                      "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+                                    },
+                                    "flamegraph" : {
+                                      "title" : "[Experimental] File path for write flame graph log",
+                                      "description" : "Collect flame graph data using the `tracing-flame` crate. To render a flame graph or chart, run the `inferno-flamegraph` command. See also: https://crates.io/crates/tracing-flame\n",
+                                      "type" : "string"
+                                    }
+                                  }
+                                },
+                                "extract_dependencies_as_source" : {
+                                  "title" : "Extract dependencies as source code",
+                                  "description" : "Extract the full source code of dependencies instead of only extracting signatures.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                }
+                              }
+                            }
+                          ],
+                          "swift" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\swift"
+                            }
+                          ],
+                          "xml" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\xml"
+                            }
+                          ],
+                          "yaml" : [
+                            {
+                              "extractor_root" : "C:\\Users\\thipp\\codeql-win64\\codeql\\yaml"
+                            }
+                          ]
+                        }
+                      }
+[2025-10-14 11:51:12] [PROGRESS] database init> Calculating baseline information in C:\Users\thipp\vuln_analysis\accelerate
+[2025-10-14 11:51:12] [SPAMMY] database init> Ignoring the following directories when processing baseline information: .git, .hg, .svn.
+[2025-10-14 11:51:12] [DETAILS] database init> Running command in C:\Users\thipp\vuln_analysis\accelerate: C:\Users\thipp\codeql-win64\codeql\tools\win64\scc.exe --by-file --exclude-dir .git,.hg,.svn --format json --no-large --no-min .
+[2025-10-14 11:51:13] Using configure-baseline script C:\Users\thipp\codeql-win64\codeql\actions\tools\configure-baseline.cmd.
+[2025-10-14 11:51:13] [PROGRESS] database init> Running command in C:\Users\thipp\vuln_analysis\accelerate: [C:\Users\thipp\codeql-win64\codeql\actions\tools\configure-baseline.cmd]
+[2025-10-14 11:51:13] [SPAMMY] database init> Ignored an additional 22 files when processing baseline information for YAML due to paths and paths-ignore configuration.
+[2025-10-14 11:51:13] [SPAMMY] database init> Found 192 baseline files for python.
+[2025-10-14 11:51:13] [SPAMMY] database init> Found 18 baseline files for actions.
+[2025-10-14 11:51:13] [PROGRESS] database init> Calculated baseline information for languages: actions, python (1.7s).
+[2025-10-14 11:51:14] [PROGRESS] database init> Resolving extractor python.
+[2025-10-14 11:51:14] [DETAILS] database init> Found candidate extractor root for python: C:\Users\thipp\codeql-win64\codeql\python.
+[2025-10-14 11:51:14] [PROGRESS] database init> Successfully loaded extractor Python (python) from C:\Users\thipp\codeql-win64\codeql\python.
+[2025-10-14 11:51:14] [PROGRESS] database init> Created skeleton CodeQL database at C:\Users\thipp\vuln_analysis\db-accelerate. This in-progress database is ready to be populated by an extractor.
+[2025-10-14 11:51:14] Plumbing command codeql database init completed.
+[2025-10-14 11:51:15] [PROGRESS] database create> Running build command: []
+[2025-10-14 11:51:15] Running plumbing command: codeql database trace-command --working-dir=C:\Users\thipp\vuln_analysis\accelerate --index-traceless-dbs --no-db-cluster -- C:\Users\thipp\vuln_analysis\db-accelerate
+[2025-10-14 11:51:15] Using autobuild script C:\Users\thipp\codeql-win64\codeql\python\tools\autobuild.cmd.
+[2025-10-14 11:51:15] [PROGRESS] database trace-command> Running command in C:\Users\thipp\vuln_analysis\accelerate: [C:\Users\thipp\codeql-win64\codeql\python\tools\autobuild.cmd]
+[2025-10-14 11:51:15] [build-stdout] Python 3.11.7
+[2025-10-14 11:51:16] [build-stderr] No suitable Python runtime found
+[2025-10-14 11:51:16] [build-stderr] Pass --list (-0) to see all detected environments on your machine
+[2025-10-14 11:51:16] [build-stderr] or set environment variable PYLAUNCHER_ALLOW_INSTALL to use winget
+[2025-10-14 11:51:16] [build-stderr] or open the Microsoft Store to the requested version.
+[2025-10-14 11:51:16] [build-stdout] Source root appears to be the real root.
+[2025-10-14 11:51:16] [build-stdout] Will try to guess Python version, as it was not specified in `lgtm.yml`
+[2025-10-14 11:51:16] [build-stdout] Trying to guess Python version based on Trove classifiers in setup.py
+[2025-10-14 11:51:16] [build-stdout] Found Trove classifier for Python 3 in setup.py -- will use that version
+[2025-10-14 11:51:16] [build-stdout] Trying to guess Python version based on installed versions
+[2025-10-14 11:51:16] [build-stdout] Wanted to run Python 2, but it is not available. Using Python 3 instead
+[2025-10-14 11:51:16] [build-stdout] This script is running Python 3, but Python 2 is also available (as 'py -3')
+[2025-10-14 11:51:16] [build-stdout] Calling py -3 -S C:\Users\thipp\codeql-win64\codeql\python\tools\python_tracer.py --verbosity 3 -z all -c C:\Users\thipp\vuln_analysis\db-accelerate\working\trap_cache -R C:\Users\thipp\vuln_analysis\accelerate
+[2025-10-14 11:51:18] [build-stdout] Python 3.11.7
+[2025-10-14 11:51:18] [build-stdout] INFO: The Python extractor has recently stopped extracting the standard library by default. If you encounter problems, please let us know by submitting an issue to https://github.com/github/codeql. It is possible to re-enable extraction of the standard library by setting the environment variable CODEQL_EXTRACTOR_PYTHON_EXTRACT_STDLIB.
+[2025-10-14 11:51:18] [build-stdout] [INFO] Extraction will use the Python 3 standard library.
+[2025-10-14 11:51:18] [build-stdout] [INFO] sys_path is: ['C:\\Users\\thipp\\codeql-win64\\codeql\\python\\tools', 'C:\\Users\\thipp\\AppData\\Local\\Programs\\Python\\Python311\\python311.zip', 'C:\\Users\\thipp\\AppData\\Local\\Programs\\Python\\Python311\\DLLs', 'C:\\Users\\thipp\\AppData\\Local\\Programs\\Python\\Python311\\Lib', 'C:\\Users\\thipp\\AppData\\Local\\Programs\\Python\\Python311']
+[2025-10-14 11:51:18] [build-stdout] [INFO] Python version 3.11.7
+[2025-10-14 11:51:18] [build-stdout] [INFO] Python extractor version 7.1.4
+[2025-10-14 11:51:22] [build-stdout] [INFO] [8] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\benchmarks\big_model_inference in 11ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [9] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\ms_amp in 24ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [12] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\torchao in 9ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\big_model_inference\measures_util.py in 459ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [10] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\transformer_engine in 14ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [10] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8 in 5ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\big_model_inference\big_model_inference.py in 805ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [7] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\ms_amp\fp8_utils.py in 557ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\ms_amp\ddp.py in 606ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [8] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\ms_amp\non_distributed.py in 590ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [8] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fsdp2 in 11ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\torchao\fp8_utils.py in 491ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [5] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\benchmarks\torch.compile in 0ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [5] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\benchmarks in 14ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\ms_amp\distrib_deepspeed.py in 708ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [14] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\transformer_engine\fp8_utils.py in 465ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fsdp2\main.py in 448ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [9] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\torchao\ddp.py in 755ms
+[2025-10-14 11:51:22] [build-stdout] [WARN] [10] Failed to find .config_args, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\update.py
+[2025-10-14 11:51:22] [build-stdout] [WARN] [10] Failed to find .config_utils, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\update.py
+[2025-10-14 11:51:22] [build-stdout] [INFO] [15] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\torchao\non_distributed.py in 667ms
+[2025-10-14 11:51:22] [build-stdout] [INFO] [8] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\torch.compile\regional_compilation.py in 374ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [11] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\torchao\fsdp.py in 796ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fsdp2\measure_utils.py in 492ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\transformer_engine\non_distributed.py in 676ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [16] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\torchao\distrib_deepspeed.py in 893ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\update.py in 205ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [11] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\__init__.py in 60ms
+[2025-10-14 11:51:23] [build-stdout] [WARN] [9] Failed to find ..utils, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\env.py
+[2025-10-14 11:51:23] [build-stdout] [INFO] [6] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\transformer_engine\ddp.py in 835ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fsdp2\visualize.py in 518ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\transformer_engine\distrib_deepspeed.py in 911ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fp8\transformer_engine\fsdp.py in 955ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\scheduler.py in 304ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\automatic_gradient_accumulation.py in 779ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\inference\distributed\phi2.py in 249ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [9] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\env.py in 733ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [9] Extracted module time in 41ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [14] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\cross_validation.py in 1017ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\multigpu_remote_launcher.py in 242ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [8] Extracted file C:\Users\thipp\vuln_analysis\accelerate\utils\log_reports.py in 827ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [7] Extracted file C:\Users\thipp\vuln_analysis\accelerate\benchmarks\fsdp2\utils.py in 1276ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\memory.py in 564ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\checkpointing.py in 1211ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [16] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\deepspeed\test_deepspeed_multiple_model.py in 884ms
+[2025-10-14 11:51:23] [build-stdout] [INFO] [13] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils in 14ms
+[2025-10-14 11:51:24] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\manim_animations\big_model_inference\stage_3.py in 874ms
+[2025-10-14 11:51:24] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\test_cli.py in 139ms
+[2025-10-14 11:51:24] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\inference\pippy\t5.py in 373ms
+[2025-10-14 11:51:24] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_examples.py in 1265ms
+[2025-10-14 11:51:24] [build-stdout] [INFO] [15] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\launchers.py in 1648ms
+[2025-10-14 11:51:24] [build-stdout] [INFO] [14] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\tracking.py in 774ms
+[2025-10-14 11:51:24] [build-stdout] [INFO] [9] Extracted file C:\Users\thipp\vuln_analysis\accelerate\manim_animations\dataloaders\stage_6.py in 1086ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_scheduler.py in 716ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\inference\distributed\distributed_speech_generation.py in 1008ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\memory_utils.py in 68ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [2] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\functools.py
+[2025-10-14 11:51:25] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\big_modeling.py in 2051ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\torch_xla.py in 200ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [15] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\inference\distributed\llava_next_video.py in 771ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [14] Extracted file C:\Users\thipp\vuln_analysis\accelerate\manim_animations\dataloaders\stage_2.py in 868ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\test.py in 224ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_compile.py in 659ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\fsdp_with_peak_mem_tracking.py in 1804ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\test_sync.py in 1728ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [13] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\external_deps in 7ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [14] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_optimizer.py in 461ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [14] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\tests\tp in 13ms
+[2025-10-14 11:51:25] [build-stdout] [INFO] [14] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\json in 8ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_grad_sync.py in 318ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [11] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\fsdp_utils.py in 3034ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [11] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\examples\inference in 9ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_kwargs_handlers.py in 977ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\test_merge_weights.py in 819ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [12] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\subprocess.py
+[2025-10-14 11:51:26] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\manim_animations\big_model_inference\stage_2.py in 643ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [11] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_sagemaker.py in 283ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [11] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\threading.py
+[2025-10-14 11:51:26] [build-stdout] [INFO] [14] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_offload.py in 661ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\inference\distributed\distributed_image_generation.py in 473ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [2] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\src\accelerate in 7ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\menu\selection_menu.py in 580ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\fsdp\test_fsdp.py in 3456ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\torch_native_parallelism\fsdp2_fp8.py in 592ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [3] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts in 18ms
+[2025-10-14 11:51:26] [build-stdout] [INFO] [3] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\os.py
+[2025-10-14 11:51:26] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\config_yaml_templates\run_me.py in 98ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_accelerator.py in 4033ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_load_checkpoint_and_dispatch_with_broadcast.py in 1259ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [10] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config in 20ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [10] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\shutil.py
+[2025-10-14 11:51:27] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\xla_spawn.py in 224ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\menu\cursor.py in 252ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\menu\helpers.py in 200ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\training.py in 736ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\torch_native_parallelism\utils.py in 774ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [12] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py
+[2025-10-14 11:51:27] [build-stdout] [INFO] [12] Extracted module sys in 5ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [12] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\ast.py
+[2025-10-14 11:51:27] [build-stdout] [INFO] [12] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\copy.py
+[2025-10-14 11:51:27] [build-stdout] [INFO] [12] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures in 8ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\rich.py in 78ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [12] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\src in 18ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [14] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\estimate.py in 1262ms
+[2025-10-14 11:51:27] [build-stdout] [INFO] [14] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\pickle.py
+[2025-10-14 11:51:27] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\early_stopping.py in 754ms
+[2025-10-14 11:51:27] [build-stdout] [WARN] [10] Failed to find .cluster, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\config.py
+[2025-10-14 11:51:27] [build-stdout] [WARN] [10] Failed to find .sagemaker, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\config.py
+[2025-10-14 11:51:28] [build-stdout] [INFO] [14] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_cpu.py in 148ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [14] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\pathlib.py
+[2025-10-14 11:51:28] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\memory.py in 762ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\config.py in 263ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\profiler.py in 812ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [8] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\launch.py in 4397ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\bnb.py in 1526ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [2] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\datetime.py
+[2025-10-14 11:51:28] [build-stdout] [INFO] [2] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\importlib in 11ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [2] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\queue.py
+[2025-10-14 11:51:28] [build-stdout] [INFO] [7] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_tracking.py in 4488ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [7] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\menu\__init__.py in 69ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [6] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\data_loader.py in 5430ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [6] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\types.py
+[2025-10-14 11:51:28] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\inference\pippy\bert.py in 306ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\multi_process_metrics.py in 758ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\megatron_lm_gpt_pretraining.py in 2629ms
+[2025-10-14 11:51:28] [build-stdout] [WARN] [6] Failed to find ...utils, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\default.py
+[2025-10-14 11:51:28] [build-stdout] [WARN] [6] Failed to find .config_args, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\default.py
+[2025-10-14 11:51:28] [build-stdout] [WARN] [6] Failed to find .config_utils, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\default.py
+[2025-10-14 11:51:28] [build-stdout] [INFO] [14] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\torch_native_parallelism\nd_parallel.py in 733ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\accelerate\manim_animations\dataloaders\stage_5.py in 1195ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [14] Extracted file C:\Users\thipp\vuln_analysis\accelerate\manim_animations\dataloaders\stage_0.py in 143ms
+[2025-10-14 11:51:28] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\external_deps\__init__.py in 49ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\test_ops.py in 887ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\accelerate\manim_animations\dataloaders\stage_1.py in 136ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [6] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\default.py in 514ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\test_notebook.py in 495ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\__init__.py in 96ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_big_modeling.py in 5118ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\accelerate_cli.py in 293ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [5] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\re in 7ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [5] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\examples\config_yaml_templates in 11ms
+[2025-10-14 11:51:29] [build-stdout] [WARN] [14] Failed to find ...utils, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\cluster.py
+[2025-10-14 11:51:29] [build-stdout] [WARN] [14] Failed to find .config_args, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\cluster.py
+[2025-10-14 11:51:29] [build-stdout] [WARN] [14] Failed to find .config_utils, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\cluster.py
+[2025-10-14 11:51:29] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\parallelism_config.py in 1242ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\utils\stale.py in 275ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [8] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\external_deps\test_ds_multiple_model.py in 1341ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\inference\distributed\stable_diffusion.py in 138ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [12] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\argparse.py
+[2025-10-14 11:51:29] [build-stdout] [INFO] [12] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py
+[2025-10-14 11:51:29] [build-stdout] [INFO] [12] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\collections\__init__.py
+[2025-10-14 11:51:29] [build-stdout] [INFO] [16] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_modeling_utils.py in 5687ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\external_deps\test_checkpointing.py in 1097ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\other.py in 1644ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [8] Extracted file C:\Users\thipp\vuln_analysis\accelerate\manim_animations\dataloaders\stage_4.py in 212ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\torch_native_parallelism\nd_parallel_trainer.py in 421ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [3] Extracted module gc in 48ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_launch.py in 209ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [12] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\manim_animations in 9ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [12] Extracted module msvcrt in 46ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [16] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\merge.py in 287ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [16] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\ctypes in 15ms
+[2025-10-14 11:51:29] [build-stdout] [INFO] [6] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\examples.py in 872ms
+[2025-10-14 11:51:30] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\tpu.py in 695ms
+[2025-10-14 11:51:30] [build-stdout] [WARN] [16] Failed to find ...utils, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\config_utils.py
+[2025-10-14 11:51:30] [build-stdout] [WARN] [16] Failed to find ..menu, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\config_utils.py
+[2025-10-14 11:51:30] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\__init__.py in 241ms
+[2025-10-14 11:51:30] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_dataclasses.py in 1212ms
+[2025-10-14 11:51:30] [build-stdout] [INFO] [10] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\tests\fsdp in 12ms
+[2025-10-14 11:51:30] [build-stdout] [INFO] [10] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py
+[2025-10-14 11:51:30] [build-stdout] [INFO] [16] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\config_utils.py in 408ms
+[2025-10-14 11:51:30] [build-stdout] [INFO] [8] Extracted file C:\Users\thipp\vuln_analysis\accelerate\manim_animations\big_model_inference\stage_1.py in 670ms
+[2025-10-14 11:51:30] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\to_fsdp2.py in 602ms
+[2025-10-14 11:51:30] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_metrics.py in 433ms
+[2025-10-14 11:51:30] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\complete_nlp_example.py in 1317ms
+[2025-10-14 11:51:30] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\nlp_example.py in 778ms
+[2025-10-14 11:51:30] [build-stdout] [INFO] [8] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\utils.py in 440ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\manim_animations\dataloaders\stage_7.py in 1157ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [12] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\struct.py
+[2025-10-14 11:51:31] [build-stdout] [INFO] [12] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\__init__.py
+[2025-10-14 11:51:31] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\gradient_accumulation_for_autoregressive_models.py in 1294ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\logging.py in 286ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\deepspeed_with_config_support.py in 2801ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\gradient_accumulation.py in 746ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [16] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\cv_example.py in 1118ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [16] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\menu in 15ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [9] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\megatron_lm.py in 6791ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [9] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\ctypes\__init__.py
+[2025-10-14 11:51:31] [build-stdout] [INFO] [6] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\complete_cv_example.py in 1651ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\random.py in 598ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\ao.py in 320ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\deepspeed.py in 1079ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [10] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\tempfile.py
+[2025-10-14 11:51:31] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_tpu.py in 168ms
+[2025-10-14 11:51:31] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\__init__.py in 912ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\inference\pippy\gpt2.py in 276ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\external_deps\test_performance.py in 1070ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_imports.py in 451ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [4] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\dataclasses.py
+[2025-10-14 11:51:32] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\test_distributed_data_loop.py in 1454ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [13] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\examples in 9ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\schedule_free.py in 806ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [2] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\typing.py
+[2025-10-14 11:51:32] [build-stdout] [INFO] [2] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\warnings.py
+[2025-10-14 11:51:32] [build-stdout] [INFO] [2] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\contextlib.py
+[2025-10-14 11:51:32] [build-stdout] [INFO] [16] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\optimizer.py in 883ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\external_deps\test_zero3_integration.py in 167ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [13] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\unittest in 6ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [13] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\enum.py
+[2025-10-14 11:51:32] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\menu\input.py in 261ms
+[2025-10-14 11:51:32] [build-stdout] [WARN] [2] Failed to find ...utils, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\config_args.py
+[2025-10-14 11:51:32] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\operations.py in 2867ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [5] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\inspect.py
+[2025-10-14 11:51:32] [build-stdout] [INFO] [5] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\examples\torch_native_parallelism in 4ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_memory_utils.py in 671ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\__init__.py in 55ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [10] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\logging in 6ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\constants.py in 428ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [13] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands in 12ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [13] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\__init__.py
+[2025-10-14 11:51:32] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\manim_animations\big_model_inference\stage_4.py in 866ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [1] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\unittest\__init__.py
+[2025-10-14 11:51:32] [build-stdout] [INFO] [1] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\utils in 11ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [6] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\environment.py in 1304ms
+[2025-10-14 11:51:32] [build-stdout] [INFO] [6] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\platform.py
+[2025-10-14 11:51:32] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\ddp_comm_hook.py in 795ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\tqdm.py in 156ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [1] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\concurrent\__init__.py
+[2025-10-14 11:51:33] [build-stdout] [INFO] [1] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\random.py
+[2025-10-14 11:51:33] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\test_ddp_comm_hook.py in 385ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [5] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\codecs.py
+[2025-10-14 11:51:33] [build-stdout] [INFO] [5] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\examples\inference\distributed in 9ms
+[2025-10-14 11:51:33] [build-stdout] [WARN] [1] Failed to find ...utils, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\sagemaker.py
+[2025-10-14 11:51:33] [build-stdout] [WARN] [1] Failed to find .config_args, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\sagemaker.py
+[2025-10-14 11:51:33] [build-stdout] [WARN] [1] Failed to find .config_utils, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\sagemaker.py
+[2025-10-14 11:51:33] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\external_deps\test_peak_memory_usage.py in 1337ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [16] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\inference\distributed\florence2.py in 885ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [16] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\tests in 16ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [3] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils in 18ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\inference\pippy\llama.py in 357ms
+[2025-10-14 11:51:33] [build-stdout] [WARN] [3] Failed to find .config, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\__init__.py
+[2025-10-14 11:51:33] [build-stdout] [WARN] [3] Failed to find .config_args, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\__init__.py
+[2025-10-14 11:51:33] [build-stdout] [WARN] [3] Failed to find .default, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\__init__.py
+[2025-10-14 11:51:33] [build-stdout] [WARN] [3] Failed to find .update, no parent package of Python module at C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\__init__.py
+[2025-10-14 11:51:33] [build-stdout] [INFO] [8] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\testing.py in 2466ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\config_args.py in 1166ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [8] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\manim_animations\big_model_inference in 11ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [2] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\importlib\metadata in 7ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [2] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\socket.py
+[2025-10-14 11:51:33] [build-stdout] [INFO] [2] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature in 8ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [2] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\re\__init__.py
+[2025-10-14 11:51:33] [build-stdout] [INFO] [2] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\tests\deepspeed in 6ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [7] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_data_loader.py in 5017ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\__init__.py in 161ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [7] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\concurrent in 17ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [8] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\__init__.py in 156ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [8] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\collections\abc.py
+[2025-10-14 11:51:33] [build-stdout] [INFO] [6] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\inference.py in 648ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\local_sgd.py in 299ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [2] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\zipfile.py
+[2025-10-14 11:51:33] [build-stdout] [INFO] [2] Extracted module math in 43ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [9] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_state_checkpointing.py in 2317ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [9] Extracted module builtins in 9ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\sagemaker.py in 822ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_multidevice.py in 1103ms
+[2025-10-14 11:51:33] [build-stdout] [INFO] [10] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\abc.py
+[2025-10-14 11:51:33] [build-stdout] [INFO] [10] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py
+[2025-10-14 11:51:34] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\manim_animations\dataloaders\stage_3.py in 146ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [10] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\examples\inference\pippy in 14ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\setup.py in 232ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [16] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\transformer_engine.py in 1004ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\imports.py in 1905ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [7] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\offload.py in 897ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\manim_animations\big_model_inference\stage_5.py in 1562ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [13] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\collections in 6ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [13] Extracted module itertools in 55ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\external_deps\test_metrics.py in 1445ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [5] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\operator.py
+[2025-10-14 11:51:34] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\external_deps\test_pippy.py in 466ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [10] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\csv.py
+[2025-10-14 11:51:34] [build-stdout] [INFO] [10] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\asyncio\__init__.py
+[2025-10-14 11:51:34] [build-stdout] [INFO] [10] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\io.py
+[2025-10-14 11:51:34] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_fp8.py in 1159ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [3] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\base64.py
+[2025-10-14 11:51:34] [build-stdout] [INFO] [16] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_logging.py in 373ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\versions.py in 221ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [9] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\deepspeed\test_deepspeed_gradient_accumulation.py in 958ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [9] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\weakref.py
+[2025-10-14 11:51:34] [build-stdout] [INFO] [9] Extracted folder C:\Users\thipp\vuln_analysis\accelerate\manim_animations\dataloaders in 7ms
+[2025-10-14 11:51:34] [build-stdout] [INFO] [11] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\dataclasses.py in 8460ms
+[2025-10-14 11:51:35] [build-stdout] [INFO] [16] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\tp\test_tp.py in 372ms
+[2025-10-14 11:51:35] [build-stdout] [INFO] [16] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\asyncio in 8ms
+[2025-10-14 11:51:35] [build-stdout] [INFO] [9] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\menu\keymap.py in 508ms
+[2025-10-14 11:51:35] [build-stdout] [INFO] [9] Extracted folder C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\multiprocessing in 5ms
+[2025-10-14 11:51:35] [build-stdout] [INFO] [9] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\importlib\metadata\__init__.py
+[2025-10-14 11:51:35] [build-stdout] [INFO] [9] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\uuid.py
+[2025-10-14 11:51:35] [build-stdout] [INFO] [9] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\textwrap.py
+[2025-10-14 11:51:35] [build-stdout] [INFO] [9] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\tty.py
+[2025-10-14 11:51:35] [build-stdout] [INFO] [9] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\string.py
+[2025-10-14 11:51:35] [build-stdout] [INFO] [3] Extracted file C:\Users\thipp\vuln_analysis\accelerate\examples\by_feature\local_sgd.py in 804ms
+[2025-10-14 11:51:35] [build-stdout] [INFO] [7] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\checkpointing.py in 1444ms
+[2025-10-14 11:51:35] [build-stdout] [INFO] [8] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\hooks.py in 2277ms
+[2025-10-14 11:51:36] [build-stdout] [INFO] [14] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\config\cluster.py in 7145ms
+[2025-10-14 11:51:36] [build-stdout] [INFO] [6] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_utils.py in 2868ms
+[2025-10-14 11:51:36] [build-stdout] [INFO] [16] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_hooks.py in 1772ms
+[2025-10-14 11:51:36] [build-stdout] [INFO] [13] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_quantization.py in 2197ms
+[2025-10-14 11:51:36] [build-stdout] [INFO] [11] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\test_cli.py in 2109ms
+[2025-10-14 11:51:37] [build-stdout] [INFO] [5] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\tracking.py in 2539ms
+[2025-10-14 11:51:37] [build-stdout] [INFO] [12] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\state.py in 3806ms
+[2025-10-14 11:51:37] [build-stdout] [INFO] [9] Skipped built-in file C:\Users\thipp\AppData\Local\Programs\Python\Python311\Lib\__future__.py
+[2025-10-14 11:51:37] [build-stdout] [INFO] [2] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\commands\launch.py in 3514ms
+[2025-10-14 11:51:37] [build-stdout] [INFO] [10] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\test_utils\scripts\test_script.py in 2871ms
+[2025-10-14 11:51:37] [build-stdout] [INFO] [1] Extracted file C:\Users\thipp\vuln_analysis\accelerate\tests\deepspeed\test_deepspeed.py in 3366ms
+[2025-10-14 11:51:38] [build-stdout] [INFO] [15] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\accelerator.py in 12765ms
+[2025-10-14 11:51:40] [build-stdout] [INFO] [4] Extracted file C:\Users\thipp\vuln_analysis\accelerate\src\accelerate\utils\modeling.py in 6453ms
+[2025-10-14 11:51:41] [build-stdout] [INFO] Processed 294 modules in 22.71s
+[2025-10-14 11:51:41] Plumbing command codeql database trace-command completed.
+[2025-10-14 11:51:41] [PROGRESS] database create> Finalizing database at C:\Users\thipp\vuln_analysis\db-accelerate.
+[2025-10-14 11:51:41] Running plumbing command: codeql database finalize --no-db-cluster -- C:\Users\thipp\vuln_analysis\db-accelerate
+[2025-10-14 11:51:41] Using pre-finalize script C:\Users\thipp\codeql-win64\codeql\python\tools\pre-finalize.cmd.
+[2025-10-14 11:51:41] [PROGRESS] database finalize> Running pre-finalize script C:\Users\thipp\codeql-win64\codeql\python\tools\pre-finalize.cmd in C:\Users\thipp\vuln_analysis\accelerate.
+[2025-10-14 11:51:41] Running plumbing command: codeql database trace-command --working-dir=C:\Users\thipp\vuln_analysis\accelerate --no-tracing -- C:\Users\thipp\vuln_analysis\db-accelerate C:\Users\thipp\codeql-win64\codeql\python\tools\pre-finalize.cmd
+[2025-10-14 11:51:41] [PROGRESS] database trace-command> Running command in C:\Users\thipp\vuln_analysis\accelerate: [C:\Users\thipp\codeql-win64\codeql\python\tools\pre-finalize.cmd]
+[2025-10-14 11:51:44] [build-stderr] Scanning for files in C:\Users\thipp\vuln_analysis\accelerate...
+[2025-10-14 11:51:45] [build-stderr] C:\Users\thipp\vuln_analysis\db-accelerate: Indexing files in in C:\Users\thipp\vuln_analysis\accelerate...
+[2025-10-14 11:51:45] [build-stderr] Running command in C:\Users\thipp\vuln_analysis\accelerate: [C:\Users\thipp\codeql-win64\codeql\yaml\tools\index-files.cmd, C:\Users\thipp\vuln_analysis\db-accelerate\working\files-to-index5313903284870127497.list]
+[2025-10-14 11:51:47] Plumbing command codeql database trace-command completed.
+[2025-10-14 11:51:47] [PROGRESS] database finalize> Pre-finalize script C:\Users\thipp\codeql-win64\codeql\python\tools\pre-finalize.cmd completed in 5877 ms.
+[2025-10-14 11:51:47] [PROGRESS] database finalize> Running TRAP import for CodeQL database at C:\Users\thipp\vuln_analysis\db-accelerate...
+[2025-10-14 11:51:47] Running plumbing command: codeql dataset import --dbscheme=C:\Users\thipp\codeql-win64\codeql\python\semmlecode.python.dbscheme -- C:\Users\thipp\vuln_analysis\db-accelerate\db-python C:\Users\thipp\vuln_analysis\db-accelerate\trap\python
+[2025-10-14 11:51:47] Clearing disk cache since the version file C:\Users\thipp\vuln_analysis\db-accelerate\db-python\default\cache\version does not exist
+[2025-10-14 11:51:47] Tuple pool not found. Clearing relations with cached strings
+[2025-10-14 11:51:47] Trimming disk cache at C:\Users\thipp\vuln_analysis\db-accelerate\db-python\default\cache in mode clear.
+[2025-10-14 11:51:47] Sequence stamp origin is -5992927177326211440
+[2025-10-14 11:51:47] Pausing evaluation to hard-clear memory at sequence stamp o+0
+[2025-10-14 11:51:47] Unpausing evaluation
+[2025-10-14 11:51:47] Pausing evaluation to quickly trim disk at sequence stamp o+1
+[2025-10-14 11:51:47] Unpausing evaluation
+[2025-10-14 11:51:47] Pausing evaluation to zealously trim disk at sequence stamp o+2
+[2025-10-14 11:51:47] Unpausing evaluation
+[2025-10-14 11:51:47] Trimming completed (19ms): Purged everything.
+[2025-10-14 11:51:48] Scanning for files in C:\Users\thipp\vuln_analysis\db-accelerate\trap\python
+[2025-10-14 11:51:48] Found 302 TRAP files (15.19 MiB)
+[2025-10-14 11:51:48] [PROGRESS] dataset import> Importing TRAP files
+[2025-10-14 11:51:48] Importing $files.-w65QXLg1-is2jirtHSK972vzFk=.trap.gz (1 of 302)
+[2025-10-14 11:51:49] Importing $files.17IMHM8jmV00Dc0hmjQ8xiFy1jo=.trap.gz (2 of 302)
+[2025-10-14 11:51:49] Importing $files.6PMQEB2GcB_VTfCE5PZKi8-3zKM=.trap.gz (3 of 302)
+[2025-10-14 11:51:49] Importing $files.6do8Dp-wJ7Gg8lyrErP9zFU1kZo=.trap.gz (4 of 302)
+[2025-10-14 11:51:49] Importing $files.8Ymv07bjf1XWptVNN3RRrd8us-M=.trap.gz (5 of 302)
+[2025-10-14 11:51:49] Importing $files.9khQkT81cDAuCOGIzzVzPeL4wPg=.trap.gz (6 of 302)
+[2025-10-14 11:51:49] Importing $files.F0k_uXvuDtK0_7g05NL6gXysWdg=.trap.gz (7 of 302)
+[2025-10-14 11:51:49] Importing $files.HDHKV87IHQYKeYYPJssnYoWi7ck=.trap.gz (8 of 302)
+[2025-10-14 11:51:49] Importing $files.Ldw6uz5Skj_49ApiQZoIUOJoyq8=.trap.gz (9 of 302)
+[2025-10-14 11:51:49] Importing $files.RX_dobP_K9ajbKK8avCySBpnqKg=.trap.gz (10 of 302)
+[2025-10-14 11:51:49] Importing $files.b8F1cf1IC1ZyjYikg73udUdX0Kk=.trap.gz (11 of 302)
+[2025-10-14 11:51:49] Importing $files.d7-GkIhnZzCg7eJlDK3OrrxS1QU=.trap.gz (12 of 302)
+[2025-10-14 11:51:49] Importing $files.nXVfsLXsadRc9cygdIi3XKoc0Y4=.trap.gz (13 of 302)
+[2025-10-14 11:51:49] Importing $files.pP1gZ-T0KPn_1kCxQ5IfsY8jr0o=.trap.gz (14 of 302)
+[2025-10-14 11:51:49] Importing $files.rCtXl6L5Fl07iUxxbAiLkUFDCt0=.trap.gz (15 of 302)
+[2025-10-14 11:51:49] Importing $files.z-6sY8Iq6pIkDP-uX3cz2yi8mQI=.trap.gz (16 of 302)
+[2025-10-14 11:51:49] Importing $flags.fiOsFevga7SYFUv4YObFEt7zdxc=.trap.gz (17 of 302)
+[2025-10-14 11:51:49] Importing $interpreter3.gpJBwRtKnjO4Xhg3ibB8BYT0oQY=.trap.gz (18 of 302)
+[2025-10-14 11:51:49] Importing $stdlib_33.QCcJtfHczf8GEK5gNj2aupfcmos=.trap (19 of 302)
+[2025-10-14 11:51:49] Importing bug-report.yml.trap.gz (20 of 302)
+[2025-10-14 11:51:49] Importing build-docker-images-release.yml.trap.gz (21 of 302)
+[2025-10-14 11:51:50] Importing build_and_run_tests.yml.trap.gz (22 of 302)
+[2025-10-14 11:51:50] Importing build_docker_images.yml.trap.gz (23 of 302)
+[2025-10-14 11:51:50] Importing build_documentation.yml.trap.gz (24 of 302)
+[2025-10-14 11:51:50] Importing build_pr_documentation.yml.trap.gz (25 of 302)
+[2025-10-14 11:51:50] Importing fp8_runner.yml.trap.gz (26 of 302)
+[2025-10-14 11:51:50] Importing gaudi3_scheduled.yml.trap.gz (27 of 302)
+[2025-10-14 11:51:50] Importing integration_tests.yml.trap.gz (28 of 302)
+[2025-10-14 11:51:50] Importing nightly.yml.trap.gz (29 of 302)
+[2025-10-14 11:51:50] Importing pr_style_bot.yml.trap.gz (30 of 302)
+[2025-10-14 11:51:50] Importing quality.yml.trap.gz (31 of 302)
+[2025-10-14 11:51:50] Importing run_merge_tests.yml.trap.gz (32 of 302)
+[2025-10-14 11:51:50] Importing self_hosted_integration_tests.yml.trap.gz (33 of 302)
+[2025-10-14 11:51:50] Importing stale.yml.trap.gz (34 of 302)
+[2025-10-14 11:51:50] Importing test.yml.trap.gz (35 of 302)
+[2025-10-14 11:51:50] Importing test_imports.yml.trap.gz (36 of 302)
+[2025-10-14 11:51:50] Importing trufflehog.yml.trap.gz (37 of 302)
+[2025-10-14 11:51:50] Importing upload_pr_documentation.yml.trap.gz (38 of 302)
+[2025-10-14 11:51:50] Importing .pre-commit-config.yaml.trap.gz (39 of 302)
+[2025-10-14 11:51:50] Importing _toctree.yml.trap.gz (40 of 302)
+[2025-10-14 11:51:50] Importing deepspeed.yaml.trap.gz (41 of 302)
+[2025-10-14 11:51:50] Importing fp8.yaml.trap.gz (42 of 302)
+[2025-10-14 11:51:50] Importing fsdp.yaml.trap.gz (43 of 302)
+[2025-10-14 11:51:50] Importing multi_gpu.yaml.trap.gz (44 of 302)
+[2025-10-14 11:51:50] Importing multi_node.yaml.trap.gz (45 of 302)
+[2025-10-14 11:51:50] Importing multi_xpu.yaml.trap.gz (46 of 302)
+[2025-10-14 11:51:50] Importing single_accelerator.yaml.trap.gz (47 of 302)
+[2025-10-14 11:51:50] Importing fsdp_config.yaml.trap.gz (48 of 302)
+[2025-10-14 11:51:50] Importing cp.yaml.trap.gz (49 of 302)
+[2025-10-14 11:51:50] Importing tp_hsdp.yaml.trap.gz (50 of 302)
+[2025-10-14 11:51:50] Importing 0_11_0.yaml.trap.gz (51 of 302)
+[2025-10-14 11:51:50] Importing 0_12_0.yaml.trap.gz (52 of 302)
+[2025-10-14 11:51:50] Importing 0_28_0_mpi.yaml.trap.gz (53 of 302)
+[2025-10-14 11:51:50] Importing 0_30_0_sagemaker.yaml.trap.gz (54 of 302)
+[2025-10-14 11:51:50] Importing 0_34_0_fp8.yaml.trap.gz (55 of 302)
+[2025-10-14 11:51:50] Importing invalid_keys.yaml.trap.gz (56 of 302)
+[2025-10-14 11:51:50] Importing latest.yaml.trap.gz (57 of 302)
+[2025-10-14 11:51:50] Importing latest_fsdp.yaml.trap.gz (58 of 302)
+[2025-10-14 11:51:50] Importing validate_launch_cmd.yaml.trap.gz (59 of 302)
+[2025-10-14 11:51:50] Importing __init__.py.-3w0QdNnEqp9K8F953_m4nqgRUM=.trap.gz (60 of 302)
+[2025-10-14 11:51:50] Importing __init__.py.LCzlQIlJsHNTfT2V9eBZXjE2NjU=.trap.gz (61 of 302)
+[2025-10-14 11:51:50] Importing __init__.py.ME38kMB86KzuYjKFSD6qoY7YWtg=.trap.gz (62 of 302)
+[2025-10-14 11:51:50] Importing __init__.py.MyQIsnb6eT4UbbBZXB34Q2VxcEg=.trap.gz (63 of 302)
+[2025-10-14 11:51:50] Importing __init__.py.WFylPb_AfYUTyXq6VvnkoqUDmSc=.trap.gz (64 of 302)
+[2025-10-14 11:51:50] Importing __init__.py.ec7WtjvWWnRA9XeBOpDHWHfN42I=.trap.gz (65 of 302)
+[2025-10-14 11:51:50] Importing __init__.py.kQNAFox8kX13T-FoCqO757nLwp8=.trap.gz (66 of 302)
+[2025-10-14 11:51:50] Importing __init__.py.m781XSrSxzaAi548AWnfhybgFsQ=.trap.gz (67 of 302)
+[2025-10-14 11:51:50] Importing __init__.py.wP8CpdAWuF6okHQWKGj677ZZ5bs=.trap.gz (68 of 302)
+[2025-10-14 11:51:50] Importing accelerate.b5lSoQUBo_7Wn1a4Rzo5yTpJ5yI=.trap.gz (69 of 302)
+[2025-10-14 11:51:50] Importing accelerate_cli.py.wyefcST6hL6FFnbSshzU2ETKEBw=.trap.gz (70 of 302)
+[2025-10-14 11:51:50] Importing accelerator.py.3K9SH3nEnQz_T59m4r0QigPVy3k=.trap.gz (71 of 302)
+[2025-10-14 11:51:51] Importing ao.py.3VSuetkoR_dduO9-QatR-lQ3h5c=.trap.gz (72 of 302)
+[2025-10-14 11:51:51] Importing asyncio.2JrfwcbavajmopUKhPnli6FfTGQ=.trap.gz (73 of 302)
+[2025-10-14 11:51:51] Importing automatic_gradient_accumulation.py.ccJnyxRhKqRQuCiK0T_Ne7CKXNk=.trap.gz (74 of 302)
+[2025-10-14 11:51:51] Importing benchmarks.WjHHBKnR3cwlSJ5rKcrjR8589KE=.trap.gz (75 of 302)
+[2025-10-14 11:51:51] Importing bert.py.aww8u5ZeTWMehnnzUy1_0EugdGo=.trap.gz (76 of 302)
+[2025-10-14 11:51:51] Importing big_model_inference.BgIlXEIq-GW_OPh1thhACjkxR2I=.trap.gz (77 of 302)
+[2025-10-14 11:51:51] Importing big_model_inference.py.ro11mwpc12dqPgo6YgRl8yiisnQ=.trap.gz (78 of 302)
+[2025-10-14 11:51:51] Importing big_model_inference.rJt8hH9qIusxutdtz_teYoDe3DE=.trap.gz (79 of 302)
+[2025-10-14 11:51:51] Importing big_modeling.py._TGh8gorNWUauT8W3dDrFpGcGvg=.trap.gz (80 of 302)
+[2025-10-14 11:51:51] Importing bnb.py.LnQcQug27-UXwqBJmSY_oUC1ANQ=.trap.gz (81 of 302)
+[2025-10-14 11:51:51] Importing builtins.ASexBxmD7drERlvgSYRcn0XCKDU=.trap.gz (82 of 302)
+[2025-10-14 11:51:51] Importing by_feature.GhRYtAav7GRswk6PJTyP8AQumyU=.trap.gz (83 of 302)
+[2025-10-14 11:51:51] Importing checkpointing.py.9e7psfl_s3bXixe7W-O-EMjVHJk=.trap.gz (84 of 302)
+[2025-10-14 11:51:51] Importing checkpointing.py.lWMmxlKdiDp1Vz6zPtzbEPAaiLI=.trap.gz (85 of 302)
+[2025-10-14 11:51:51] Importing cluster.py.bEUAQUU5YNnElltGdimW2WCh2Ek=.trap.gz (86 of 302)
+[2025-10-14 11:51:51] Importing collections.l1wRBc8wsCId3cGZGzaZ9U9udP0=.trap.gz (87 of 302)
+[2025-10-14 11:51:51] Importing commands.KtkX4OStQBmDHHGnAVJjvHBh7ME=.trap.gz (88 of 302)
+[2025-10-14 11:51:51] Importing complete_cv_example.py.ZfCH5S0H1bqnNqTku7UCOse6Ro4=.trap.gz (89 of 302)
+[2025-10-14 11:51:51] Importing complete_nlp_example.py.1GU817TAAW5CpEpLa3HGeHWWf7E=.trap.gz (90 of 302)
+[2025-10-14 11:51:51] Importing concurrent.tpFdSfB2kWbrUU8SrK_e_3f7W0U=.trap.gz (91 of 302)
+[2025-10-14 11:51:51] Importing config.kdQ5xDYvjz2R8lQLrrwWoHZWJWo=.trap.gz (92 of 302)
+[2025-10-14 11:51:52] Importing config.py.1MrhrWTQpgroXxvC6gHjg3ix2-4=.trap.gz (93 of 302)
+[2025-10-14 11:51:52] Importing config_args.py.Zp6M8kf2UHlpEYH90vqRk8p2_o8=.trap.gz (94 of 302)
+[2025-10-14 11:51:52] Importing config_utils.py.X04bDmkXtvGZSQvRSXlTm58Fn5Q=.trap.gz (95 of 302)
+[2025-10-14 11:51:52] Importing config_yaml_templates.jLwVgFYtGL3oMBmzNIMwDSqs1aM=.trap.gz (96 of 302)
+[2025-10-14 11:51:52] Importing constants.py.Jl5pSS4tzKVIjsJXrEtCgKueoUo=.trap.gz (97 of 302)
+[2025-10-14 11:51:52] Importing cross_validation.py.0RqYDcGETT1zbr6FneUujj2JoDs=.trap.gz (98 of 302)
+[2025-10-14 11:51:52] Importing ctypes.qH8FIPHvaJUIQZw3oCdxvCsFJLE=.trap.gz (99 of 302)
+[2025-10-14 11:51:52] Importing cursor.py.xLLKP26UYoCqFwWT-mfFK5nZ4YM=.trap.gz (100 of 302)
+[2025-10-14 11:51:52] Importing cv_example.py.CuJOsZJka9uFEozxkbBrKCFvaGY=.trap.gz (101 of 302)
+[2025-10-14 11:51:52] Importing data_loader.py.Mdw-cFgCVORRpMTGQ2zY-GypD_w=.trap.gz (102 of 302)
+[2025-10-14 11:51:52] Importing dataclasses.py.XCSzYmsE151eh1n-FfESQBypk_s=.trap.gz (103 of 302)
+[2025-10-14 11:51:52] Importing dataloaders.Pe70OCx0f7tkiLSzUCHuO2Wtt24=.trap.gz (104 of 302)
+[2025-10-14 11:51:52] Importing ddp.py.QhiXKeihfwPi5ivS1-2FOWJohWQ=.trap.gz (105 of 302)
+[2025-10-14 11:51:52] Importing ddp.py.hGiqCE6Qy7VJ9afMAt7Xljt5ms0=.trap.gz (106 of 302)
+[2025-10-14 11:51:52] Importing ddp.py.uogAIZp1tlqZj0iPzbF3QFBSLjc=.trap.gz (107 of 302)
+[2025-10-14 11:51:52] Importing ddp_comm_hook.py.a5WS5V_PtAgiTZlFsZIUYB8jI-I=.trap.gz (108 of 302)
+[2025-10-14 11:51:52] Importing deepspeed.XXP4cH0s7jiLEIN3d0xdR1bPq7c=.trap.gz (109 of 302)
+[2025-10-14 11:51:52] Importing deepspeed.py.ypn18sWNmYLJY1Cl7VwY-ktV5xE=.trap.gz (110 of 302)
+[2025-10-14 11:51:52] Importing deepspeed_with_config_support.py.Xip_BPjTDQgAFbQxraXyqd5qwL0=.trap.gz (111 of 302)
+[2025-10-14 11:51:52] Importing default.py.UrS073FRNWjhF4i9pcFD9iyA6fE=.trap.gz (112 of 302)
+[2025-10-14 11:51:52] Importing distrib_deepspeed.py.-pdDK0IIKH_V34bZ8jkoVKyPEDw=.trap.gz (113 of 302)
+[2025-10-14 11:51:53] Importing distrib_deepspeed.py.I550ZJsECVGwMP-H8PG2eavvz6k=.trap.gz (114 of 302)
+[2025-10-14 11:51:53] Importing distrib_deepspeed.py.t8fM1bjY18p3J6g8mzu4HOCAjdQ=.trap.gz (115 of 302)
+[2025-10-14 11:51:53] Importing distributed.lIZ96sPm9IrNKquZPwyLF5J3tys=.trap.gz (116 of 302)
+[2025-10-14 11:51:53] Importing distributed_image_generation.py.LHqyYUQGDkTDE5R5jMulKqy7rRA=.trap.gz (117 of 302)
+[2025-10-14 11:51:53] Importing distributed_speech_generation.py.xMW5nxn7YyES7KuZjZayt5yey8s=.trap.gz (118 of 302)
+[2025-10-14 11:51:53] Importing early_stopping.py.tCaMbpcnjtTb8UXZdJYW9byJ6yU=.trap.gz (119 of 302)
+[2025-10-14 11:51:53] Importing env.py.3HzQ_oNrsloNBXhCx_lKIYe4-QQ=.trap.gz (120 of 302)
+[2025-10-14 11:51:53] Importing environment.py.ctjYbfKvPXXmi20iD08HhdyTzY0=.trap.gz (121 of 302)
+[2025-10-14 11:51:53] Importing estimate.py.IZYXJ0DdZc4JDnvBTRWx7G61ZBo=.trap.gz (122 of 302)
+[2025-10-14 11:51:53] Importing examples.AQx0kKkFRCQ9c4qstQ8ze0bc0vo=.trap.gz (123 of 302)
+[2025-10-14 11:51:53] Importing examples.py.8ZDKn1gT2_dX00v-GB01kMbT0V0=.trap.gz (124 of 302)
+[2025-10-14 11:51:53] Importing external_deps.zmKi5oN8F1MajTIzoFCzuQJBA2U=.trap.gz (125 of 302)
+[2025-10-14 11:51:53] Importing florence2.py.bhEfVRwIBSFgPia--zlt3kkLG78=.trap.gz (126 of 302)
+[2025-10-14 11:51:53] Importing fp8.lBU0aTlf3XdZAPPlnwa_Q9Wsh6E=.trap.gz (127 of 302)
+[2025-10-14 11:51:53] Importing fp8_utils.py.IH6sr9JLzjOImmzkUfCRecOSLV8=.trap.gz (128 of 302)
+[2025-10-14 11:51:53] Importing fp8_utils.py.QuOou-sA1O-9cDUEJI8ENciR25U=.trap.gz (129 of 302)
+[2025-10-14 11:51:53] Importing fp8_utils.py.gv0Jj4cJk5qmkNfQ98DYdQG17e0=.trap.gz (130 of 302)
+[2025-10-14 11:51:53] Importing fsdp.py.0qRHlbT9ec4E56NmU35pzGXWVTQ=.trap.gz (131 of 302)
+[2025-10-14 11:51:53] Importing fsdp.py.bHyjkg-129nfAHDaHnTbShEAJL8=.trap.gz (132 of 302)
+[2025-10-14 11:51:53] Importing fsdp.z28yJg66xLXHGgr0N85wJNYIdho=.trap.gz (133 of 302)
+[2025-10-14 11:51:53] Importing fsdp2.ccaYMXI4ffgMT6gV-UdX0yEX_4s=.trap.gz (134 of 302)
+[2025-10-14 11:51:53] Importing fsdp2_fp8.py.kYwLIorvX7Z9uatXur1nvFLuutY=.trap.gz (135 of 302)
+[2025-10-14 11:51:53] Importing fsdp_utils.py.VTGnhbkCEE_fcZJAXhJlq8GuNXc=.trap.gz (136 of 302)
+[2025-10-14 11:51:53] Importing fsdp_with_peak_mem_tracking.py.edoYUqhLQ1fNVDMGe_Ntjw6BLK8=.trap.gz (137 of 302)
+[2025-10-14 11:51:53] Importing futures.VAy5XSpLAS29hASi-rp_hzJpM1Y=.trap.gz (138 of 302)
+[2025-10-14 11:51:53] Importing gc.b-661E9XruhH7xTdjw1rwaCY3S8=.trap.gz (139 of 302)
+[2025-10-14 11:51:53] Importing gpt2.py.871uS1wCtoiAenwD05HVi34oPGI=.trap.gz (140 of 302)
+[2025-10-14 11:51:53] Importing gradient_accumulation.py.kpotrle2K8l8N3q1R08BrvInTQI=.trap.gz (141 of 302)
+[2025-10-14 11:51:54] Importing gradient_accumulation_for_autoregressive_models.py.LjwzMYJA4E-QtPe3VOuUSoSPMMk=.trap.gz (142 of 302)
+[2025-10-14 11:51:54] Importing helpers.py.yT8gms90veBskzECnj7JOyFnqYk=.trap.gz (143 of 302)
+[2025-10-14 11:51:54] Importing hooks.py.gavDK-v9-2iQjqzU6OrEZ1gJGbE=.trap.gz (144 of 302)
+[2025-10-14 11:51:54] Importing importlib.1_l1OEVF_UpewcIFbPrbAfT8Jos=.trap.gz (145 of 302)
+[2025-10-14 11:51:54] Importing imports.py.JUbaDt-fUeJokOAUc-vrGk6ipAU=.trap.gz (146 of 302)
+[2025-10-14 11:51:54] Importing inference.kj3MKMAkJCZs1mQOGN_QVOq9vJM=.trap.gz (147 of 302)
+[2025-10-14 11:51:54] Importing inference.py.Hi1AQGaWVlIpfkfU3tdveY4jxvI=.trap.gz (148 of 302)
+[2025-10-14 11:51:54] Importing input.py.k13HmEM_q52N12jjaVlaETRf71M=.trap.gz (149 of 302)
+[2025-10-14 11:51:54] Importing itertools.qFLNEpHP9-jq7tikrsuIqjP_gMU=.trap.gz (150 of 302)
+[2025-10-14 11:51:54] Importing json.qU2-P7Z67B11Fn0TyndYTfIWdKI=.trap.gz (151 of 302)
+[2025-10-14 11:51:54] Importing keymap.py.L_XNuYuLPlWYucJgxcQ9Q1UXO0w=.trap.gz (152 of 302)
+[2025-10-14 11:51:54] Importing launch.py.-Vcaxr431UStCJi09hICnqTksWk=.trap.gz (153 of 302)
+[2025-10-14 11:51:54] Importing launch.py.PrPEbRM4sWVWiGsgDjQpUKqG0d4=.trap.gz (154 of 302)
+[2025-10-14 11:51:54] Importing launchers.py.q2x0Ki94w-Rtgx40I1HMLl6j60c=.trap.gz (155 of 302)
+[2025-10-14 11:51:54] Importing llama.py.AJO2xfmH3ERzRjUS4tgOzir2Is0=.trap.gz (156 of 302)
+[2025-10-14 11:51:54] Importing llava_next_video.py.EvZajyaCA5_z6SfJAJN-DNTxNoI=.trap.gz (157 of 302)
+[2025-10-14 11:51:54] Importing local_sgd.py.XZo-V3xfx6UAobG_FX_feUdlvCU=.trap.gz (158 of 302)
+[2025-10-14 11:51:54] Importing local_sgd.py.lfvgPiCw36DJlDwAZxzISSVOiF0=.trap.gz (159 of 302)
+[2025-10-14 11:51:54] Importing log_reports.py.TPUqxXsYlEuB0hlv6eReO8MUqng=.trap.gz (160 of 302)
+[2025-10-14 11:51:54] Importing logging.DgqIHpPw0UmPwtMuJDKf533Fnx4=.trap.gz (161 of 302)
+[2025-10-14 11:51:54] Importing logging.py.cn-fmXrIGPFdVeSkDwrVf28IOoo=.trap.gz (162 of 302)
+[2025-10-14 11:51:54] Importing main.py.UzhMLvgH5r1h3MI6MX5XUaYJ5W0=.trap.gz (163 of 302)
+[2025-10-14 11:51:54] Importing manim_animations.hUQ2Z7iQRq4tVMhiHk6hDQdgBVM=.trap.gz (164 of 302)
+[2025-10-14 11:51:54] Importing math.TuK-gnRmeP_YAdBShhce2LhqtkA=.trap.gz (165 of 302)
+[2025-10-14 11:51:54] Importing measure_utils.py.taXx0cdsAgBIlza-uUFu9T2oAGo=.trap.gz (166 of 302)
+[2025-10-14 11:51:54] Importing measures_util.py.Ra5EDq6_Pi6rsO9IS3dap4BLyaw=.trap.gz (167 of 302)
+[2025-10-14 11:51:55] Importing megatron_lm.py.5cR18An2bKethvj5ADLioQQTQIM=.trap.gz (168 of 302)
+[2025-10-14 11:51:55] Importing megatron_lm_gpt_pretraining.py.f-ePN5fIIpqM0PvxBOc4OzqE-WY=.trap.gz (169 of 302)
+[2025-10-14 11:51:55] Importing memory.py.APK6ufELHimHluKZ8WEn-dBs9H0=.trap.gz (170 of 302)
+[2025-10-14 11:51:55] Importing memory.py.P4P5i6z0si7__97Ia7Hwh8kLj44=.trap.gz (171 of 302)
+[2025-10-14 11:51:55] Importing memory_utils.py.HPFv5tzQqCrE0aa0Gv3YdH-d3Hg=.trap.gz (172 of 302)
+[2025-10-14 11:51:55] Importing menu.HXSQcbr6qND70PiOpFnRGjMmPpQ=.trap.gz (173 of 302)
+[2025-10-14 11:51:55] Importing merge.py.pGUPENqV9Vm8jVZKm_XsW0AzFZo=.trap.gz (174 of 302)
+[2025-10-14 11:51:55] Importing metadata.JdVClEpp8RZjx1RlO6LBtdlI-CU=.trap.gz (175 of 302)
+[2025-10-14 11:51:55] Importing metadata.trap.gz (176 of 302)
+[2025-10-14 11:51:55] Importing modeling.py.JH5e7wzHvMMuqzgQnGFe4jLTS2E=.trap.gz (177 of 302)
+[2025-10-14 11:51:55] Importing ms_amp.MnhHkCND8vUfePYVp3XDV53kAEQ=.trap.gz (178 of 302)
+[2025-10-14 11:51:55] Importing msvcrt.TAfBUVC8CFKxZ0Db3z3IdH1BAqA=.trap.gz (179 of 302)
+[2025-10-14 11:51:55] Importing multi_process_metrics.py.UY-0D8iRuYER5DBKfZRQ4Wqthqo=.trap.gz (180 of 302)
+[2025-10-14 11:51:55] Importing multigpu_remote_launcher.py.65-WbgKE9vSVLv830ZT-O1kpqJU=.trap.gz (181 of 302)
+[2025-10-14 11:51:55] Importing multiprocessing.qNz90eUIF5_v3XvPAqMk5u9VU4Q=.trap.gz (182 of 302)
+[2025-10-14 11:51:55] Importing nd_parallel.py.j39c0pny6weF9QRKIEnu0sCjqT4=.trap.gz (183 of 302)
+[2025-10-14 11:51:56] Importing nd_parallel_trainer.py.m7qH993yrvUskx4d92Z6uLytWsg=.trap.gz (184 of 302)
+[2025-10-14 11:51:56] Importing nlp_example.py.VVrII6EmzinsX0A1jwWSBErDhEo=.trap.gz (185 of 302)
+[2025-10-14 11:51:56] Importing non_distributed.py.-IaFB5M4r2TcEiMxSbMBDjTtppY=.trap.gz (186 of 302)
+[2025-10-14 11:51:56] Importing non_distributed.py.ofoSZzmntplkHO9OpzlE1OnpblM=.trap.gz (187 of 302)
+[2025-10-14 11:51:56] Importing non_distributed.py.vtnhfs1IHqEkBFJVygP3Btdd2Qg=.trap.gz (188 of 302)
+[2025-10-14 11:51:56] Importing offload.py.qnK4ksFbse0Z-WrkpNzvr4eZUQo=.trap.gz (189 of 302)
+[2025-10-14 11:51:56] Importing operations.py.7JfNcrQap-52Q7Ue8yS90_7JieE=.trap.gz (190 of 302)
+[2025-10-14 11:51:56] Importing optimizer.py.NmAiFI_91KCQravtdIyxoR0pAUc=.trap.gz (191 of 302)
+[2025-10-14 11:51:56] Importing other.py.--T996y3YbGhqql2Poezs7ve1WI=.trap.gz (192 of 302)
+[2025-10-14 11:51:56] Importing parallelism_config.py.aVQ1PCNT1G2vxy3oFnD6lO3WzSA=.trap.gz (193 of 302)
+[2025-10-14 11:51:56] Importing phi2.py.4uvldo18-zzR1673MV2c5y0fi64=.trap.gz (194 of 302)
+[2025-10-14 11:51:56] Importing pippy.8TIWZk-1MoXId4OC6qybvaxGoRw=.trap.gz (195 of 302)
+[2025-10-14 11:51:56] Importing profiler.py.SustvY4Qdio2jEp6AMjTQl1tglk=.trap.gz (196 of 302)
+[2025-10-14 11:51:56] Importing random.py.ZlQDaEnBxc9_u2TlIAX6WCb5H4g=.trap.gz (197 of 302)
+[2025-10-14 11:51:56] Importing re.gDUTHVjuDZGuYARiXivMD_MxeUQ=.trap.gz (198 of 302)
+[2025-10-14 11:51:56] Importing regional_compilation.py.NZwLVv2HU1ISYEpLAbY9myNMwRo=.trap.gz (199 of 302)
+[2025-10-14 11:51:56] Importing rich.py.SxEmzqGXNzotnavzX-jZIciJ0FQ=.trap.gz (200 of 302)
+[2025-10-14 11:51:56] Importing run_me.py.2WHmc-GwbpK05yxg_PZPx56gdgo=.trap.gz (201 of 302)
+[2025-10-14 11:51:56] Importing sagemaker.py.9-KPBPXZe8lk5r9GWEuq_TomEMI=.trap.gz (202 of 302)
+[2025-10-14 11:51:56] Importing schedule_free.py.H_XRxWZTLtAr1etiPGvxfRCitAQ=.trap.gz (203 of 302)
+[2025-10-14 11:51:56] Importing scheduler.py.oTCA5vhaKKwR19gVmnt-mD77BJE=.trap.gz (204 of 302)
+[2025-10-14 11:51:56] Importing scripts.KfmSF9H_gMFWAFT3iD-nvhYqJ6s=.trap.gz (205 of 302)
+[2025-10-14 11:51:56] Importing selection_menu.py.xMf9DZQIpjEpqSig3qtDVY4hDvY=.trap.gz (206 of 302)
+[2025-10-14 11:51:56] Importing setup.py.zB2euARnbcOQPLh8zqm4kQ0CmnY=.trap.gz (207 of 302)
+[2025-10-14 11:51:56] Importing src.dyQDVWRzMZzCeXYxbZ34OXxm8VY=.trap.gz (208 of 302)
+[2025-10-14 11:51:56] Importing stable_diffusion.py.BjUonHHJLufBNqWoxlsA_2_Y03A=.trap.gz (209 of 302)
+[2025-10-14 11:51:57] Importing stage_0.py.da6GuQx_ciAD_-LKy4A90BDR01Q=.trap.gz (210 of 302)
+[2025-10-14 11:51:57] Importing stage_1.py.0fE1kcTMmIWb1yKKuF_jR_dkfRU=.trap.gz (211 of 302)
+[2025-10-14 11:51:57] Importing stage_1.py.0v0Mr4dEKgWXHlEwy5DzQL_Lja0=.trap.gz (212 of 302)
+[2025-10-14 11:51:57] Importing stage_2.py.DpcYq0Da5ZJqYDCkNI9C48DSZXo=.trap.gz (213 of 302)
+[2025-10-14 11:51:57] Importing stage_2.py.NGKbyY6XJQkfHzeXQxVzY0fxxiw=.trap.gz (214 of 302)
+[2025-10-14 11:51:57] Importing stage_3.py.JxkPuKtrQKuTu6UB_omXdzdaMe0=.trap.gz (215 of 302)
+[2025-10-14 11:51:57] Importing stage_3.py.s37jTNLomkhzefZ7RalrlEBCxpk=.trap.gz (216 of 302)
+[2025-10-14 11:51:57] Importing stage_4.py.R6VhzO2bt7duDvx6j-rK30Ig7Bs=.trap.gz (217 of 302)
+[2025-10-14 11:51:57] Importing stage_4.py.mlIqNlM75oaPsduQ10SPlsx63r8=.trap.gz (218 of 302)
+[2025-10-14 11:51:57] Importing stage_5.py.SnnsGumWXo8D4EUj2_5t6OpCMLM=.trap.gz (219 of 302)
+[2025-10-14 11:51:57] Importing stage_5.py.cXNS7QxnEvmVKaAm--cX_YaGIEA=.trap.gz (220 of 302)
+[2025-10-14 11:51:57] Importing stage_6.py.uClt04RTGWRLeOCARRXh69jFdOw=.trap.gz (221 of 302)
+[2025-10-14 11:51:57] Importing stage_7.py.vV1-NyokgspPAxzsh-8mnZlwvUA=.trap.gz (222 of 302)
+[2025-10-14 11:51:57] Importing stale.py.ct1Fr0XC-bdOKHhjHArJLvglzzQ=.trap.gz (223 of 302)
+[2025-10-14 11:51:57] Importing state.py.wAUqGEAH2o_TMZvwwY41Njvcrrs=.trap.gz (224 of 302)
+[2025-10-14 11:51:57] Importing sys.5k9L2dOFypuTxEhxp-hJx-ibNU8=.trap.gz (225 of 302)
+[2025-10-14 11:51:57] Importing t5.py.GsuzPydUQqNiqcdAMx2k2s43yEs=.trap.gz (226 of 302)
+[2025-10-14 11:51:57] Importing test.py.WnENbDqG-SL_Zfm0kA5F6FDgibU=.trap.gz (227 of 302)
+[2025-10-14 11:51:57] Importing test_accelerator.py.hflbaQRqvKABEiGf4o8WVQ8BRcw=.trap.gz (228 of 302)
+[2025-10-14 11:51:57] Importing test_big_modeling.py.51KAAq41K1Wbx01r1A589FUlb80=.trap.gz (229 of 302)
+[2025-10-14 11:51:57] Importing test_checkpointing.py.0VCkMd8rVTjBTP02jlUVnEU-zSc=.trap.gz (230 of 302)
+[2025-10-14 11:51:57] Importing test_cli.py.XpbUaQxSGX6RHGvdf2puaf78gHI=.trap.gz (231 of 302)
+[2025-10-14 11:51:58] Importing test_cli.py.YmakH0LdCVD07qMMim2eAjZRafI=.trap.gz (232 of 302)
+[2025-10-14 11:51:58] Importing test_compile.py.6Noc4kqy89f8HpErSP0adRKHaeg=.trap.gz (233 of 302)
+[2025-10-14 11:51:58] Importing test_cpu.py.a59GoiVzCxAiIvYWQYGucQd8a28=.trap.gz (234 of 302)
+[2025-10-14 11:51:58] Importing test_data_loader.py.1QDnia_2M9e7BXsNji3jdn6NzAI=.trap.gz (235 of 302)
+[2025-10-14 11:51:58] Importing test_dataclasses.py.-x3WRiIhrvZ98nagDbVc845iP7A=.trap.gz (236 of 302)
+[2025-10-14 11:51:58] Importing test_ddp_comm_hook.py.BMSax64HeGm6kxxqvkSHfigRoyA=.trap.gz (237 of 302)
+[2025-10-14 11:51:58] Importing test_deepspeed.py.4OUKYoeOOk2wlD3cEA4DT1dyg34=.trap.gz (238 of 302)
+[2025-10-14 11:51:58] Importing test_deepspeed_gradient_accumulation.py.TwShecY20xvDGeRO_OVzJSppSaQ=.trap.gz (239 of 302)
+[2025-10-14 11:51:58] Importing test_deepspeed_multiple_model.py.q-N8g5Ihft_1IwnQgD3G1L2KEsA=.trap.gz (240 of 302)
+[2025-10-14 11:51:58] Importing test_distributed_data_loop.py.VVEh3HhZXvOqpbfTrYmeaIQbO_Y=.trap.gz (241 of 302)
+[2025-10-14 11:51:58] Importing test_ds_multiple_model.py.t3AryCn3ksGiUSOSZMzKAjL4S34=.trap.gz (242 of 302)
+[2025-10-14 11:51:58] Importing test_examples.py.k7rSVbosKKWrnbx_seBPKgLE6cc=.trap.gz (243 of 302)
+[2025-10-14 11:51:58] Importing test_fp8.py.BgZFIp5a8OLAB51VO5nsj6LCPf4=.trap.gz (244 of 302)
+[2025-10-14 11:51:58] Importing test_fsdp.py.jdhX0sAXLFFG8MC_URcOg7uOLuY=.trap.gz (245 of 302)
+[2025-10-14 11:51:58] Importing test_grad_sync.py.U69vrRlbdYWzTX4Q7hwrHqpZFt0=.trap.gz (246 of 302)
+[2025-10-14 11:51:58] Importing test_hooks.py.Fh0VhUKIZtPA1RFM2b2N-0bSo80=.trap.gz (247 of 302)
+[2025-10-14 11:51:58] Importing test_imports.py.zIOSbLjBBs7g5lsNrBG0DWkDJIo=.trap.gz (248 of 302)
+[2025-10-14 11:51:58] Importing test_kwargs_handlers.py.LD4TMpvGQXoLd5JVBgymBnzQXiE=.trap.gz (249 of 302)
+[2025-10-14 11:51:58] Importing test_launch.py._S-YnX-6iUrxG-3N7_qrt7lIXcA=.trap.gz (250 of 302)
+[2025-10-14 11:51:58] Importing test_load_checkpoint_and_dispatch_with_broadcast.py.mqqGBtmJ1TgReR_I2Cva7ICa84Y=.trap.gz (251 of 302)
+[2025-10-14 11:51:58] Importing test_logging.py.pbUWi1ZRAo7D0TdaxygCJ1KlFzQ=.trap.gz (252 of 302)
+[2025-10-14 11:51:58] Importing test_memory_utils.py.EZVFZS1pAt6FtLIPDnFnzKiqWds=.trap.gz (253 of 302)
+[2025-10-14 11:51:58] Importing test_merge_weights.py.g8y4OZTxS01Ik6a2-XJh-DFDhCM=.trap.gz (254 of 302)
+[2025-10-14 11:51:59] Importing test_metrics.py.1Ti9t-vcEnboc6uOUFSd_0p-qiM=.trap.gz (255 of 302)
+[2025-10-14 11:51:59] Importing test_metrics.py.nfuJ4Onv8x8w-SdTd3iA8Y__pEU=.trap.gz (256 of 302)
+[2025-10-14 11:51:59] Importing test_modeling_utils.py.JACRS323Yavj3mCr0sWGZAx2cAM=.trap.gz (257 of 302)
+[2025-10-14 11:51:59] Importing test_multidevice.py.wNCaF40r2BNNEbJHiFV4x4x1lbM=.trap.gz (258 of 302)
+[2025-10-14 11:51:59] Importing test_notebook.py.Tn7qr2jKt-jHzVVtn4LDJeKcvqc=.trap.gz (259 of 302)
+[2025-10-14 11:51:59] Importing test_offload.py.fv1XppgIo2iOH_n3PfQJ7lf0NmM=.trap.gz (260 of 302)
+[2025-10-14 11:51:59] Importing test_ops.py.gvOe6PZqIJKianNKvDFwGdLt-G4=.trap.gz (261 of 302)
+[2025-10-14 11:51:59] Importing test_optimizer.py.eFq2e9-ZqFsMUcEMV2uPl_0i1j4=.trap.gz (262 of 302)
+[2025-10-14 11:51:59] Importing test_peak_memory_usage.py.7q7cnsfsLM3WXNwrzhlRxQnghhE=.trap.gz (263 of 302)
+[2025-10-14 11:51:59] Importing test_performance.py.G6Me73cOGWJH_mRESxaS4WmWSxo=.trap.gz (264 of 302)
+[2025-10-14 11:51:59] Importing test_pippy.py.cHDuKJ9A2JA7Osh-MQqfKKO6504=.trap.gz (265 of 302)
+[2025-10-14 11:51:59] Importing test_quantization.py.qddnnDUADiJhxeiN9walGB0odyk=.trap.gz (266 of 302)
+[2025-10-14 11:51:59] Importing test_sagemaker.py.DxI8dhWjTTUsw8uRmDs9mo57qtk=.trap.gz (267 of 302)
+[2025-10-14 11:51:59] Importing test_scheduler.py.qiOYKT4qBTLI7YjEtMAI4p57AYY=.trap.gz (268 of 302)
+[2025-10-14 11:51:59] Importing test_script.py.kFTbROmp0Zn45FLKt60jnhp4YHY=.trap.gz (269 of 302)
+[2025-10-14 11:51:59] Importing test_state_checkpointing.py.J5EM3b5eMC_3Ca-GspYUq6XXe6Y=.trap.gz (270 of 302)
+[2025-10-14 11:51:59] Importing test_sync.py.xDbW57wPR6-UyojfER-TAQE5K20=.trap.gz (271 of 302)
+[2025-10-14 11:51:59] Importing test_tp.py.mmiFhxLHQe1211dPMgwWLR_ju5Y=.trap.gz (272 of 302)
+[2025-10-14 11:51:59] Importing test_tpu.py.VqGwyRRrwNyLxG7BOO6mplWxW0s=.trap.gz (273 of 302)
+[2025-10-14 11:51:59] Importing test_tracking.py.xKNuvKjwOxe3uesnEK84UcX58ds=.trap.gz (274 of 302)
+[2025-10-14 11:52:00] Importing test_utils.do-eRU8dgoHVa4frscFafTkgpsI=.trap.gz (275 of 302)
+[2025-10-14 11:52:00] Importing test_utils.py.Ph7y8KGdFz-5AoeVjrJnh0MGTZk=.trap.gz (276 of 302)
+[2025-10-14 11:52:00] Importing test_zero3_integration.py.Xe74AyM0yQvnVusnCUVGaP0X0qc=.trap.gz (277 of 302)
+[2025-10-14 11:52:00] Importing testing.py.WPrr8pt6Hi5P2oe5UzltT6-em1U=.trap.gz (278 of 302)
+[2025-10-14 11:52:00] Importing tests.p9-NsJ7h-6zsRvcRolqtH4eDys0=.trap.gz (279 of 302)
+[2025-10-14 11:52:00] Importing time.bPO-jGn9V6hcqNpt2e6F6qU_1uk=.trap.gz (280 of 302)
+[2025-10-14 11:52:00] Importing to_fsdp2.py.WPWeYh2OXKwIzBNIk4AMLcNf4WM=.trap.gz (281 of 302)
+[2025-10-14 11:52:00] Importing torch_native_parallelism.TBD78VqR_hWKYY7txXqrbRgaDoo=.trap.gz (282 of 302)
+[2025-10-14 11:52:00] Importing torch_xla.py.K0n7NcSBg6Lh161V83_KYMbUIKM=.trap.gz (283 of 302)
+[2025-10-14 11:52:00] Importing torchao.fDTjnsI3HJ32F7w2i71DPIuPbpU=.trap.gz (284 of 302)
+[2025-10-14 11:52:00] Importing tp.32eiy1SckK2z4B-p-_0V1uApTW4=.trap.gz (285 of 302)
+[2025-10-14 11:52:00] Importing tpu.py.BSkG4Ef2pkACRPphMxcskEgg2z4=.trap.gz (286 of 302)
+[2025-10-14 11:52:00] Importing tqdm.py.4BF7YV8dFI9WrkEeSqpdkIA3OOc=.trap.gz (287 of 302)
+[2025-10-14 11:52:00] Importing tracking.py.CTzvelJd3U783qXc-j0l-6sXAVw=.trap.gz (288 of 302)
+[2025-10-14 11:52:00] Importing tracking.py.Pf-wqSkFhg-XwHEAyH2ottF8GnU=.trap.gz (289 of 302)
+[2025-10-14 11:52:00] Importing training.py.ZYidcGCja1-MoLlKpK6L1DDqrMY=.trap.gz (290 of 302)
+[2025-10-14 11:52:00] Importing transformer_engine.I7K98U-YXZWDUbRLxcyXwYZwk64=.trap.gz (291 of 302)
+[2025-10-14 11:52:00] Importing transformer_engine.py.s7qg7Zohsr-gix40iat50iocNSE=.trap.gz (292 of 302)
+[2025-10-14 11:52:00] Importing unittest.5270qDOapiYv3oU7qzzyeRpv4GA=.trap.gz (293 of 302)
+[2025-10-14 11:52:00] Importing update.py.UWoGvzaYexeWvPiTwPecdGLgwDg=.trap.gz (294 of 302)
+[2025-10-14 11:52:00] Importing utils.py.4OPC0XfWCQD-JF60rVlh-Sg1LsA=.trap.gz (295 of 302)
+[2025-10-14 11:52:00] Importing utils.py.CLiltrw6bRAM8hEKtGfSQIAXBzM=.trap.gz (296 of 302)
+[2025-10-14 11:52:00] Importing utils.py.LXhtla72o4z-74hfAIZ9ziG57Mw=.trap.gz (297 of 302)
+[2025-10-14 11:52:00] Importing utils.uc4dx4hpiy-hAJyZcl6JeUbznm4=.trap.gz (298 of 302)
+[2025-10-14 11:52:00] Importing utils.wBBcSttwZlnXvmT6quqNddc5220=.trap.gz (299 of 302)
+[2025-10-14 11:52:00] Importing versions.py.5El4oOTN-dpWidUwrlNg620vwNY=.trap.gz (300 of 302)
+[2025-10-14 11:52:00] Importing visualize.py.efBH8GztVYuMnUvyItoR8oBUmyk=.trap.gz (301 of 302)
+[2025-10-14 11:52:00] Importing xla_spawn.py.9INxAixKKrarLLFiTd96S7QBJzc=.trap.gz (302 of 302)
+[2025-10-14 11:52:01] [PROGRESS] dataset import> Merging relations
+[2025-10-14 11:52:01] Merging 1 fragment for 'files'.
+[2025-10-14 11:52:01] Merged 503 bytes for 'files'.
+[2025-10-14 11:52:01] Merging 1 fragment for 'folders'.
+[2025-10-14 11:52:01] Merged 181 bytes for 'folders'.
+[2025-10-14 11:52:01] Merging 1 fragment for 'containerparent'.
+[2025-10-14 11:52:01] Merged 525 bytes for 'containerparent'.
+[2025-10-14 11:52:01] Merging 1 fragment for 'py_flags_versioned'.
+[2025-10-14 11:52:01] Merged 183 bytes for 'py_flags_versioned'.
+[2025-10-14 11:52:01] Merging 1 fragment for 'py_cobjects'.
+[2025-10-14 11:52:01] Merged 15877 bytes (15.50 KiB) for 'py_cobjects'.
+[2025-10-14 11:52:01] Merging 1 fragment for 'py_cobjecttypes'.
+[2025-10-14 11:52:02] Merged 37159 bytes (36.29 KiB) for 'py_cobjecttypes'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'py_cobject_sources'.
+[2025-10-14 11:52:02] Merged 18139 bytes (17.71 KiB) for 'py_cobject_sources'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'py_cobjectnames'.
+[2025-10-14 11:52:02] Merged 28988 bytes (28.31 KiB) for 'py_cobjectnames'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'py_cmembers_versioned'.
+[2025-10-14 11:52:02] Merged 7562 bytes (7.38 KiB) for 'py_cmembers_versioned'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'py_special_objects'.
+[2025-10-14 11:52:02] Merged 136 bytes for 'py_special_objects'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'py_citems'.
+[2025-10-14 11:52:02] Merged 542 bytes for 'py_citems'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'ext_rettype'.
+[2025-10-14 11:52:02] Merged 4039 bytes (3.94 KiB) for 'ext_rettype'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'ext_argtype'.
+[2025-10-14 11:52:02] Merged 6821 bytes (6.66 KiB) for 'ext_argtype'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'ext_argreturn'.
+[2025-10-14 11:52:02] Merged 41 bytes for 'ext_argreturn'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'ext_proptype'.
+[2025-10-14 11:52:02] Merged 345 bytes for 'ext_proptype'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'yaml_scalars'.
+[2025-10-14 11:52:02] Merged 7153 bytes (6.99 KiB) for 'yaml_scalars'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'yaml'.
+[2025-10-14 11:52:02] Merged 17405 bytes (17.00 KiB) for 'yaml'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'locations_default'.
+[2025-10-14 11:52:02] Merged 16487 bytes (16.10 KiB) for 'locations_default'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'yaml_locations'.
+[2025-10-14 11:52:02] Merged 5895 bytes (5.76 KiB) for 'yaml_locations'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'py_Modules'.
+[2025-10-14 11:52:02] Merged 275 bytes for 'py_Modules'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'py_module_path'.
+[2025-10-14 11:52:02] Merged 694 bytes for 'py_module_path'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'variable'.
+[2025-10-14 11:52:02] Merged 88949 bytes (86.86 KiB) for 'variable'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'py_extracted_version'.
+[2025-10-14 11:52:02] Merged 245 bytes for 'py_extracted_version'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'py_stmt_lists'.
+[2025-10-14 11:52:02] Merged 34500 bytes (33.69 KiB) for 'py_stmt_lists'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'py_stmts'.
+[2025-10-14 11:52:02] Merged 118958 bytes (116.17 KiB) for 'py_stmts'.
+[2025-10-14 11:52:02] Merging 2 fragments for 'py_scopes'.
+[2025-10-14 11:52:02] Merged 210208 bytes (205.28 KiB) for 'py_scopes'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'py_alias_lists'.
+[2025-10-14 11:52:02] Merged 4687 bytes (4.58 KiB) for 'py_alias_lists'.
+[2025-10-14 11:52:02] Merging 1 fragment for 'py_aliases'.
+[2025-10-14 11:52:02] Merged 9501 bytes (9.28 KiB) for 'py_aliases'.
+[2025-10-14 11:52:02] Merging 2 fragments for 'py_exprs'.
+[2025-10-14 11:52:03] Merged 655784 bytes (640.41 KiB) for 'py_exprs'.
+[2025-10-14 11:52:03] Merging 1 fragment for 'py_ints'.
+[2025-10-14 11:52:03] Merged 3994 bytes (3.90 KiB) for 'py_ints'.
+[2025-10-14 11:52:03] Merging 1 fragment for 'py_strs'.
+[2025-10-14 11:52:03] Merged 153976 bytes (150.37 KiB) for 'py_strs'.
+[2025-10-14 11:52:03] Merging 1 fragment for 'py_variables'.
+[2025-10-14 11:52:03] Merged 148201 bytes (144.73 KiB) for 'py_variables'.
+[2025-10-14 11:52:03] Merging 1 fragment for 'py_expr_contexts'.
+[2025-10-14 11:52:03] Merged 252727 bytes (246.80 KiB) for 'py_expr_contexts'.
+[2025-10-14 11:52:03] Merging 1 fragment for 'py_scope_flow'.
+[2025-10-14 11:52:03] Merged 66457 bytes (64.90 KiB) for 'py_scope_flow'.
+[2025-10-14 11:52:03] Merging 3 fragments for 'py_flow_bb_node'.
+[2025-10-14 11:52:03] Merged 725780 bytes (708.77 KiB) for 'py_flow_bb_node'.
+[2025-10-14 11:52:03] Merging 3 fragments for 'py_successors'.
+[2025-10-14 11:52:03] Merged 437438 bytes (427.19 KiB) for 'py_successors'.
+[2025-10-14 11:52:03] Merging 1 fragment for 'py_true_successors'.
+[2025-10-14 11:52:03] Merged 17370 bytes (16.96 KiB) for 'py_true_successors'.
+[2025-10-14 11:52:03] Merging 1 fragment for 'py_false_successors'.
+[2025-10-14 11:52:03] Merged 17943 bytes (17.52 KiB) for 'py_false_successors'.
+[2025-10-14 11:52:03] Merging 2 fragments for 'py_idoms'.
+[2025-10-14 11:52:04] Merged 412264 bytes (402.60 KiB) for 'py_idoms'.
+[2025-10-14 11:52:04] Merging 1 fragment for 'py_ssa_var'.
+[2025-10-14 11:52:04] Merged 53197 bytes (51.95 KiB) for 'py_ssa_var'.
+[2025-10-14 11:52:04] Merging 1 fragment for 'py_ssa_defn'.
+[2025-10-14 11:52:04] Merged 46411 bytes (45.32 KiB) for 'py_ssa_defn'.
+[2025-10-14 11:52:04] Merging 1 fragment for 'py_ssa_use'.
+[2025-10-14 11:52:04] Merged 83751 bytes (81.79 KiB) for 'py_ssa_use'.
+[2025-10-14 11:52:04] Merging 1 fragment for 'py_ssa_phi'.
+[2025-10-14 11:52:04] Merged 9239 bytes (9.02 KiB) for 'py_ssa_phi'.
+[2025-10-14 11:52:04] Merging 3 fragments for 'locations_ast'.
+[2025-10-14 11:52:04] Merged 900487 bytes (879.38 KiB) for 'locations_ast'.
+[2025-10-14 11:52:04] Merging 1 fragment for 'py_scope_location'.
+[2025-10-14 11:52:04] Merged 9082 bytes (8.87 KiB) for 'py_scope_location'.
+[2025-10-14 11:52:04] Merging 1 fragment for 'py_comments'.
+[2025-10-14 11:52:04] Merged 20034 bytes (19.56 KiB) for 'py_comments'.
+[2025-10-14 11:52:04] Merging 1 fragment for 'py_codelines'.
+[2025-10-14 11:52:04] Merged 7269 bytes (7.10 KiB) for 'py_codelines'.
+[2025-10-14 11:52:04] Merging 1 fragment for 'py_commentlines'.
+[2025-10-14 11:52:04] Merged 6057 bytes (5.92 KiB) for 'py_commentlines'.
+[2025-10-14 11:52:04] Merging 1 fragment for 'py_docstringlines'.
+[2025-10-14 11:52:04] Merged 5577 bytes (5.45 KiB) for 'py_docstringlines'.
+[2025-10-14 11:52:04] Merging 1 fragment for 'py_alllines'.
+[2025-10-14 11:52:04] Merged 7390 bytes (7.22 KiB) for 'py_alllines'.
+[2025-10-14 11:52:04] Merging 1 fragment for 'numlines'.
+[2025-10-14 11:52:04] Merged 1083 bytes (1.06 KiB) for 'numlines'.
+[2025-10-14 11:52:04] Merging 2 fragments for 'py_locations'.
+[2025-10-14 11:52:05] Merged 386483 bytes (377.42 KiB) for 'py_locations'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_expr_lists'.
+[2025-10-14 11:52:05] Merged 118044 bytes (115.28 KiB) for 'py_expr_lists'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_exports'.
+[2025-10-14 11:52:05] Merged 2329 bytes (2.27 KiB) for 'py_exports'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_bools'.
+[2025-10-14 11:52:05] Merged 3170 bytes (3.10 KiB) for 'py_bools'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_arguments'.
+[2025-10-14 11:52:05] Merged 6598 bytes (6.44 KiB) for 'py_arguments'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_Functions'.
+[2025-10-14 11:52:05] Merged 7664 bytes (7.48 KiB) for 'py_Functions'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_parameter_lists'.
+[2025-10-14 11:52:05] Merged 7050 bytes (6.88 KiB) for 'py_parameter_lists'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_dict_item_lists'.
+[2025-10-14 11:52:05] Merged 10943 bytes (10.69 KiB) for 'py_dict_item_lists'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_dict_items'.
+[2025-10-14 11:52:05] Merged 30825 bytes (30.10 KiB) for 'py_dict_items'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_unaryops'.
+[2025-10-14 11:52:05] Merged 2742 bytes (2.68 KiB) for 'py_unaryops'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_numbers'.
+[2025-10-14 11:52:05] Merged 38613 bytes (37.71 KiB) for 'py_numbers'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_cmpop_lists'.
+[2025-10-14 11:52:05] Merged 10055 bytes (9.82 KiB) for 'py_cmpop_lists'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_cmpops'.
+[2025-10-14 11:52:05] Merged 13600 bytes (13.28 KiB) for 'py_cmpops'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_Classes'.
+[2025-10-14 11:52:05] Merged 1034 bytes (1.01 KiB) for 'py_Classes'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_operators'.
+[2025-10-14 11:52:05] Merged 5675 bytes (5.54 KiB) for 'py_operators'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_boolops'.
+[2025-10-14 11:52:05] Merged 2737 bytes (2.67 KiB) for 'py_boolops'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_StringPart_lists'.
+[2025-10-14 11:52:05] Merged 858 bytes for 'py_StringPart_lists'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_StringParts'.
+[2025-10-14 11:52:05] Merged 2285 bytes (2.23 KiB) for 'py_StringParts'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_exception_successors'.
+[2025-10-14 11:52:05] Merged 1988 bytes (1.94 KiB) for 'py_exception_successors'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'py_str_lists'.
+[2025-10-14 11:52:05] Merged 61 bytes for 'py_str_lists'.
+[2025-10-14 11:52:05] Merging 1 fragment for 'sourceLocationPrefix'.
+[2025-10-14 11:52:05] Merged 17 bytes for 'sourceLocationPrefix'.
+[2025-10-14 11:52:05] Saving string and id pools to disk.
+[2025-10-14 11:52:06] Finished importing TRAP files.
+[2025-10-14 11:52:06] Read 78.47 MiB of uncompressed TRAP data.
+[2025-10-14 11:52:06] Uncompressed relation data size: 22.33 MiB
+[2025-10-14 11:52:06] Relation data size: 5.08 MiB (merge rate: 1.34 MiB/s)
+[2025-10-14 11:52:06] String pool size: 4.78 MiB
+[2025-10-14 11:52:06] ID pool size: 1.38 MiB
+[2025-10-14 11:52:06] [PROGRESS] dataset import> Finished writing database (relations: 5.08 MiB; string pool: 4.78 MiB).
+[2025-10-14 11:52:06] Pausing evaluation to close the cache at sequence stamp o+167
+[2025-10-14 11:52:06] The disk cache is freshly trimmed; leave it be.
+[2025-10-14 11:52:06] Unpausing evaluation
+[2025-10-14 11:52:06] Plumbing command codeql dataset import completed.
+[2025-10-14 11:52:06] [PROGRESS] database finalize> TRAP import complete (18.9s).
+[2025-10-14 11:52:06] Running plumbing command: codeql database cleanup -- C:\Users\thipp\vuln_analysis\db-accelerate
+[2025-10-14 11:52:11] [PROGRESS] database cleanup> Cleaning up existing TRAP files after import...
+[2025-10-14 11:52:12] [PROGRESS] database cleanup> TRAP files cleaned up (260ms).
+[2025-10-14 11:52:12] [PROGRESS] database cleanup> Cleaning up scratch directory...
+[2025-10-14 11:52:12] [PROGRESS] database cleanup> Scratch directory cleaned up (362ms).
+[2025-10-14 11:52:12] Running plumbing command: codeql dataset cleanup -- C:\Users\thipp\vuln_analysis\db-accelerate\db-python
+[2025-10-14 11:52:12] [PROGRESS] dataset cleanup> Cleaning up dataset in C:\Users\thipp\vuln_analysis\db-accelerate\db-python.
+[2025-10-14 11:52:12] Trimming disk cache at C:\Users\thipp\vuln_analysis\db-accelerate\db-python\default\cache in mode trim.
+[2025-10-14 11:52:12] Sequence stamp origin is -5992927071864805181
+[2025-10-14 11:52:12] Pausing evaluation to quickly trim memory at sequence stamp o+0
+[2025-10-14 11:52:12] Unpausing evaluation
+[2025-10-14 11:52:12] Pausing evaluation to zealously trim disk at sequence stamp o+1
+[2025-10-14 11:52:12] Unpausing evaluation
+[2025-10-14 11:52:12] Trimming completed (9ms): Trimmed disposable data from cache.
+[2025-10-14 11:52:12] Pausing evaluation to close the cache at sequence stamp o+2
+[2025-10-14 11:52:12] The disk cache is freshly trimmed; leave it be.
+[2025-10-14 11:52:12] Unpausing evaluation
+[2025-10-14 11:52:12] [PROGRESS] dataset cleanup> Trimmed disposable data from cache.
+[2025-10-14 11:52:12] [PROGRESS] dataset cleanup> Finalizing dataset in C:\Users\thipp\vuln_analysis\db-accelerate\db-python
+[2025-10-14 11:52:12] [DETAILS] dataset cleanup> Finished deleting ID pool from C:\Users\thipp\vuln_analysis\db-accelerate\db-python (10ms).
+[2025-10-14 11:52:12] Plumbing command codeql dataset cleanup completed.
+[2025-10-14 11:52:12] Plumbing command codeql database cleanup completed with status 0.
+[2025-10-14 11:52:12] [PROGRESS] database finalize> Finished zipping source archive (689.72 KiB).
+[2025-10-14 11:52:12] Plumbing command codeql database finalize completed.
+[2025-10-14 11:52:12] [PROGRESS] database create> Successfully created database at C:\Users\thipp\vuln_analysis\db-accelerate.
+[2025-10-14 11:52:12] Terminating normally.

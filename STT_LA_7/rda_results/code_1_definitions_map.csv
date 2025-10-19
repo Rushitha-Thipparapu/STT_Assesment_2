@@ -1,0 +1,50 @@
+Definition_ID,Line_Number,Variable
+D1,8,int total
+D2,13,float total_balance
+D3,14,int highest_index
+D4,15,int lowest_index
+D5,45,int exists
+D6,48,exists
+D7,59,accno[total]
+D8,60,balance[total]
+D9,64,else if (choice
+D10,74,else if (choice
+D11,81,int found
+D12,90,found
+D13,93,balance[i] +
+D14,95,found
+D15,103,else if (choice
+D16,110,int found
+D17,122,balance[i] -
+D18,125,found
+D19,133,else if (choice
+D20,139,int found
+D21,145,found
+D22,153,else if (choice
+D23,161,float tempb
+D24,162,balance[j]
+D25,163,balance[j + 1]
+D26,165,int tempa
+D27,166,accno[j]
+D28,167,accno[j + 1]
+D29,178,else if (choice
+D30,184,int found
+D31,191,accno[j]
+D32,192,balance[j]
+D33,195,found
+D34,204,else if (choice
+D35,209,total_balance
+D36,210,highest_index
+D37,211,lowest_index
+D38,213,total_balance +
+D39,221,float avg
+D40,223,int above
+D41,230,else if (choice
+D42,237,int from_idx
+D43,250,} else if (amt <
+D44,255,balance[from_idx] -
+D45,256,balance[to_idx] +
+D46,262,else if (choice
+D47,271,int found
+D48,278,found
+D49,286,else if (choice

@@ -1,0 +1,13 @@
+---
+sourceLocationPrefix: C:\Users\thipp\vuln_analysis\accelerate
+baselineLinesOfCode: 44075
+unicodeNewlines: false
+columnKind: utf32
+primaryLanguage: python
+creationMetadata:
+  sha: f0313a64a2f3de359924c85a98ee010c47b846ec
+  cliVersion: 2.23.2
+  creationTime: 2025-10-14T06:21:14.859280800Z
+overlayBaseDatabase: false
+overlayDatabase: false
+finalised: true

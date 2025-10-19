@@ -1,0 +1,151 @@
+// CFG - Library Management System
+digraph {
+	rankdir=TB
+	B0 [label="B0:\n#include <stdio.h>\n#include <string.h>\n#define max_books 50\n#define max_members 20\n#define max_title 50\n#define max_name 30\nint main() {\nchar book_titles[max_books][max_title];\nint book_ids[max_books];\nint book_copies[max_books];\nint total_books = 0;\nchar member_names[max_members][max_name];\nint member_ids[max_members];\nint borrowed_books[max_members];\nint total_members = 0;\nint choice;\nint i, j;\nint temp_id;\nchar temp_title[max_title];\nchar temp_name[max_name];\nwhile(1) {\nprintf(\"\n=== library management menu ===\n\");\nprintf(\"1. add book\n\");\nprintf(\"2. show all books\n\");\nprintf(\"3. add member\n\");\nprintf(\"4. show all members\n\");\nprintf(\"5. borrow book\n\");\nprintf(\"6. return book\n\");" shape=box]
+	B1 [label="B1:\nprintf(\"7. search book\n\");\nprintf(\"8. search member\n\");\nprintf(\"9. sort books by copies\n\");\nprintf(\"10. sort members by id\n\");\nprintf(\"11. exit\n\");\nprintf(\"enter choice: \");\nscanf(\"%d\", &choice);\nif(choice == 1) {\nif(total_books >= max_books) {\nprintf(\"book limit reached\n\");\ncontinue;" shape=box]
+	B2 [label="B2:\n}" shape=box]
+	B3 [label="B3:\nprintf(\"enter book id: \");\nscanf(\"%d\", &temp_id);\nint exists = 0;\nfor(i = 0; i < total_books; i++) {\nif(book_ids[i] == temp_id) {\nexists = 1;\nbreak;" shape=box]
+	B4 [label="B4:\n}" shape=box]
+	B5 [label="B5:\n}" shape=box]
+	B6 [label="B6:\nif(exists) {\nprintf(\"book already exists\n\");\ncontinue;" shape=box]
+	B7 [label="B7:\n}" shape=box]
+	B8 [label="B8:\nprintf(\"enter book title: \");\nscanf(\" %[^\n]s\", temp_title);\nprintf(\"enter copies: \");\nscanf(\"%d\", &book_copies[total_books]);\nbook_ids[total_books] = temp_id;\nstrcpy(book_titles[total_books], temp_title);\ntotal_books++;\nprintf(\"book added\n\");\n}" shape=box]
+	B9 [label="B9:\nelse if(choice == 2) {\nif(total_books == 0) {\nprintf(\"no books\n\");\ncontinue;" shape=box]
+	B10 [label="B10:\n}" shape=box]
+	B11 [label="B11:\nprintf(\"id\ttitle\tcopies\n\");\nfor(i = 0; i < total_books; i++) {\nprintf(\"%d\t%s\t%d\n\", book_ids[i], book_titles[i], book_copies[i]);\n}" shape=box]
+	B12 [label="B12:\n}" shape=box]
+	B13 [label="B13:\nelse if(choice == 3) {\nif(total_members >= max_members) {\nprintf(\"member limit reached\n\");\ncontinue;" shape=box]
+	B14 [label="B14:\n}" shape=box]
+	B15 [label="B15:\nprintf(\"enter member id: \");\nscanf(\"%d\", &temp_id);\nint exists = 0;\nfor(i = 0; i < total_members; i++) {\nif(member_ids[i] == temp_id) {\nexists = 1;\nbreak;" shape=box]
+	B16 [label="B16:\n}" shape=box]
+	B17 [label="B17:\n}" shape=box]
+	B18 [label="B18:\nif(exists) {\nprintf(\"member already exists\n\");\ncontinue;" shape=box]
+	B19 [label="B19:\n}" shape=box]
+	B20 [label="B20:\nprintf(\"enter member name: \");\nscanf(\" %[^\n]s\", temp_name);\nmember_ids[total_members] = temp_id;\nstrcpy(member_names[total_members], temp_name);\nborrowed_books[total_members] = 0;\ntotal_members++;\nprintf(\"member added\n\");\n}" shape=box]
+	B21 [label="B21:\nelse if(choice == 4) {\nif(total_members == 0) {\nprintf(\"no members\n\");\ncontinue;" shape=box]
+	B22 [label="B22:\n}" shape=box]
+	B23 [label="B23:\nprintf(\"id\tname\tborrowed\n\");\nfor(i = 0; i < total_members; i++) {\nprintf(\"%d\t%s\t%d\n\", member_ids[i], member_names[i], borrowed_books[i]);\n}" shape=box]
+	B24 [label="B24:\n}" shape=box]
+	B25 [label="B25:\nelse if(choice == 5) {\nif(total_books == 0 || total_members == 0) {\nprintf(\"no books or members\n\");\ncontinue;" shape=box]
+	B26 [label="B26:\n}" shape=box]
+	B27 [label="B27:\nint m_id, b_id;\nint member_index = -1;\nint book_index = -1;\nprintf(\"enter member id: \");\nscanf(\"%d\", &m_id);\nprintf(\"enter book id: \");\nscanf(\"%d\", &b_id);\nfor(i = 0; i < total_members; i++) {\nif(member_ids[i] == m_id) {\nmember_index = i;\nbreak;" shape=box]
+	B28 [label="B28:\n}" shape=box]
+	B29 [label="B29:\n}" shape=box]
+	B30 [label="B30:\nfor(i = 0; i < total_books; i++) {\nif(book_ids[i] == b_id) {\nbook_index = i;\nbreak;" shape=box]
+	B31 [label="B31:\n}" shape=box]
+	B32 [label="B32:\n}" shape=box]
+	B33 [label="B33:\nif(member_index == -1 || book_index == -1) {\nprintf(\"member or book not found\n\");\ncontinue;" shape=box]
+	B34 [label="B34:\n}" shape=box]
+	B35 [label="B35:\nif(book_copies[book_index] <= 0) {\nprintf(\"no copies available\n\");\ncontinue;" shape=box]
+	B36 [label="B36:\n}" shape=box]
+	B37 [label="B37:\nborrowed_books[member_index]++;\nbook_copies[book_index]--;\nprintf(\"book borrowed\n\");\n}" shape=box]
+	B38 [label="B38:\nelse if(choice == 6) {\nif(total_books == 0 || total_members == 0) {\nprintf(\"no books or members\n\");\ncontinue;" shape=box]
+	B39 [label="B39:\n}" shape=box]
+	B40 [label="B40:\nint m_id, b_id;\nint member_index = -1;\nint book_index = -1;\nprintf(\"enter member id: \");\nscanf(\"%d\", &m_id);\nprintf(\"enter book id: \");\nscanf(\"%d\", &b_id);\nfor(i = 0; i < total_members; i++) {\nif(member_ids[i] == m_id) {\nmember_index = i;\nbreak;" shape=box]
+	B41 [label="B41:\n}" shape=box]
+	B42 [label="B42:\n}" shape=box]
+	B43 [label="B43:\nfor(i = 0; i < total_books; i++) {\nif(book_ids[i] == b_id) {\nbook_index = i;\nbreak;" shape=box]
+	B44 [label="B44:\n}" shape=box]
+	B45 [label="B45:\n}" shape=box]
+	B46 [label="B46:\nif(member_index == -1 || book_index == -1) {\nprintf(\"member or book not found\n\");\ncontinue;" shape=box]
+	B47 [label="B47:\n}" shape=box]
+	B48 [label="B48:\nif(borrowed_books[member_index] <= 0) {\nprintf(\"member has no borrowed books\n\");\ncontinue;" shape=box]
+	B49 [label="B49:\n}" shape=box]
+	B50 [label="B50:\nborrowed_books[member_index]--;\nbook_copies[book_index]++;\nprintf(\"book returned\n\");" shape=box]
+	B51 [label="B51:\n}" shape=box]
+	B52 [label="B52:\nelse if(choice == 7) {\nint b_id;\nint found = 0;\nprintf(\"enter book id to search: \");\nscanf(\"%d\", &b_id);\nfor(i = 0; i < total_books; i++) {\nif(book_ids[i] == b_id) {\nprintf(\"found: %s, copies: %d\n\", book_titles[i], book_copies[i]);\nfound = 1;\nbreak;" shape=box]
+	B53 [label="B53:\n}" shape=box]
+	B54 [label="B54:\n}" shape=box]
+	B55 [label="B55:\nif(!found) printf(\"book not found\n\");\n}" shape=box]
+	B56 [label="B56:\nelse if(choice == 8) {\nint m_id;\nint found = 0;\nprintf(\"enter member id to search: \");\nscanf(\"%d\", &m_id);\nfor(i = 0; i < total_members; i++) {\nif(member_ids[i] == m_id) {\nprintf(\"found: %s, borrowed: %d\n\", member_names[i], borrowed_books[i]);\nfound = 1;\nbreak;" shape=box]
+	B57 [label="B57:\n}" shape=box]
+	B58 [label="B58:\n}" shape=box]
+	B59 [label="B59:\nif(!found) printf(\"member not found\n\");\n}" shape=box]
+	B60 [label="B60:\nelse if(choice == 9) {\nfor(i = 0; i < total_books-1; i++) {\nfor(j = 0; j < total_books-i-1; j++) {\nif(book_copies[j] < book_copies[j+1]) {\nint temp = book_copies[j];\nbook_copies[j] = book_copies[j+1];\nbook_copies[j+1] = temp;\nint temp_id = book_ids[j];\nbook_ids[j] = book_ids[j+1];\nbook_ids[j+1] = temp_id;\nchar temp_title[max_title];\nstrcpy(temp_title, book_titles[j]);\nstrcpy(book_titles[j], book_titles[j+1]);\nstrcpy(book_titles[j+1], temp_title);\n}" shape=box]
+	B61 [label="B61:\n}" shape=box]
+	B62 [label="B62:\n}" shape=box]
+	B63 [label="B63:\nprintf(\"books sorted by copies\n\");\n}" shape=box]
+	B64 [label="B64:\nelse if(choice == 10) {\nfor(i = 0; i < total_members-1; i++) {\nfor(j = 0; j < total_members-i-1; j++) {\nif(member_ids[j] > member_ids[j+1]) {\nint temp = member_ids[j];\nmember_ids[j] = member_ids[j+1];\nmember_ids[j+1] = temp;\nchar temp_name[max_name];\nstrcpy(temp_name, member_names[j]);\nstrcpy(member_names[j], member_names[j+1]);\nstrcpy(member_names[j+1], temp_name);\nint temp_borrowed = borrowed_books[j];\nborrowed_books[j] = borrowed_books[j+1];\nborrowed_books[j+1] = temp_borrowed;\n}" shape=box]
+	B65 [label="B65:\n}" shape=box]
+	B66 [label="B66:\n}" shape=box]
+	B67 [label="B67:\nprintf(\"members sorted by id\n\");\n}" shape=box]
+	B68 [label="B68:\nelse if(choice == 11) {\nprintf(\"exiting program\n\");\nbreak;" shape=box]
+	B69 [label="B69:\n}" shape=box]
+	B70 [label="B70:\nelse {\nprintf(\"invalid choice\n\");\n}" shape=box]
+	B71 [label="B71:\n}" shape=box]
+	B72 [label="B72:\nreturn 0;" shape=box]
+	B73 [label="B73:\n}" shape=box]
+	B0 -> B1
+	B1 -> B2
+	B2 -> B3
+	B3 -> B4
+	B4 -> B5
+	B5 -> B6
+	B6 -> B7
+	B7 -> B8
+	B8 -> B9
+	B9 -> B10
+	B10 -> B11
+	B11 -> B12
+	B12 -> B13
+	B13 -> B14
+	B14 -> B15
+	B15 -> B16
+	B16 -> B17
+	B17 -> B18
+	B18 -> B19
+	B19 -> B20
+	B20 -> B21
+	B21 -> B22
+	B22 -> B23
+	B23 -> B24
+	B24 -> B25
+	B25 -> B26
+	B26 -> B27
+	B27 -> B28
+	B28 -> B29
+	B29 -> B30
+	B30 -> B31
+	B31 -> B32
+	B32 -> B33
+	B33 -> B34
+	B34 -> B35
+	B35 -> B36
+	B36 -> B37
+	B37 -> B38
+	B38 -> B39
+	B39 -> B40
+	B40 -> B41
+	B41 -> B42
+	B42 -> B43
+	B43 -> B44
+	B44 -> B45
+	B45 -> B46
+	B46 -> B47
+	B47 -> B48
+	B48 -> B49
+	B49 -> B50
+	B50 -> B51
+	B51 -> B52
+	B52 -> B53
+	B53 -> B54
+	B54 -> B55
+	B55 -> B56
+	B56 -> B57
+	B57 -> B58
+	B58 -> B59
+	B59 -> B60
+	B60 -> B61
+	B61 -> B62
+	B62 -> B63
+	B63 -> B64
+	B64 -> B65
+	B65 -> B66
+	B66 -> B67
+	B67 -> B68
+	B68 -> B69
+	B69 -> B70
+	B70 -> B71
+	B71 -> B72
+	B72 -> B73
+}

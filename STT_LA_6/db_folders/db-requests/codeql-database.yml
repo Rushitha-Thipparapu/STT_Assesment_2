@@ -1,0 +1,13 @@
+---
+sourceLocationPrefix: C:\Users\thipp\vuln_analysis\requests
+baselineLinesOfCode: 8939
+unicodeNewlines: false
+columnKind: utf32
+primaryLanguage: python
+creationMetadata:
+  sha: 420d16bc7ef326f7b65f90e4644adc0f6a0e1d44
+  cliVersion: 2.23.2
+  creationTime: 2025-10-14T10:39:04.775762800Z
+overlayBaseDatabase: false
+overlayDatabase: false
+finalised: true

@@ -1,0 +1,68 @@
+Definition_ID,Line_Number,Variable
+D1,12,int px
+D2,13,int treasures_collected
+D3,14,int health
+D4,15,int moves
+D5,17,int game_over
+D6,18,int difficulty
+D7,19,int score
+D8,20,int bonus
+D9,21,int trap_damage
+D10,22,int extra_treasures
+D11,23,int extra_traps
+D12,24,int max_moves
+D13,25,int level
+D14,26,int temp_health
+D15,33,grid[i][j]
+D16,37,grid[px][py]
+D17,40,x1
+D18,41,y1
+D19,43,grid[x1][y1]
+D20,49,x1
+D21,50,y1
+D22,52,grid[x1][y1]
+D23,57,"printf("""
+D24,73,int new_x
+D25,74,int new_y
+D26,77,else if (move
+D27,78,else if (move
+D28,79,else if (move
+D29,87,health -
+D30,90,game_over
+D31,95,grid[px][py]
+D32,96,px
+D33,97,py
+D34,102,score +
+D35,103,health +
+D36,106,} else if (grid[px][py]
+D37,107,health -
+D38,108,score -
+D39,112,game_over
+D40,116,grid[px][py]
+D41,122,treasures_collected
+D42,123,moves
+D43,124,score +
+D44,125,trap_damage +
+D45,126,max_moves +
+D46,129,grid[i][j]
+D47,132,px
+D48,133,grid[px][py]
+D49,135,x1
+D50,136,y1
+D51,138,grid[x1][y1]
+D52,143,x1
+D53,144,y1
+D54,146,grid[x1][y1]
+D55,155,game_over
+D56,160,game_over
+D57,165,game_over
+D58,170,health +
+D59,175,temp_health
+D60,177,score +
+D61,179,score -
+D62,185,int ox
+D63,186,int oy
+D64,188,grid[ox][oy]
+D65,192,int tx
+D66,193,int ty
+D67,195,grid[tx][ty]

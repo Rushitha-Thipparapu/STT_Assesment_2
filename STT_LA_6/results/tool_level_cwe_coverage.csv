@@ -1,0 +1,4 @@
+Tool_name,Unique_CWEs_Found,Top25_CWEs_Detected,Top25_Coverage(%)
+Bandit,5,1,4.0
+Codeql,66,4,16.0
+Semgrep,6,1,4.0

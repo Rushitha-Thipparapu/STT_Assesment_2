@@ -1,0 +1,13 @@
+---
+sourceLocationPrefix: C:\Users\thipp\vuln_analysis\ChatGPT
+baselineLinesOfCode: 2375
+unicodeNewlines: false
+columnKind: utf32
+primaryLanguage: python
+creationMetadata:
+  sha: 9167b325addc7d3520987face684e8230bd62b46
+  cliVersion: 2.23.2
+  creationTime: 2025-10-14T11:06:43.398472300Z
+finalised: true
+overlayBaseDatabase: false
+overlayDatabase: false
